@@ -1,84 +1,56 @@
 # STATUS PROYEK
 
 **Proyek:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
-**Branch acuan:** main  
-**Status keseluruhan:** FOUNDATION / PLANNING  
+**Branch acuan:** \`main\`  
+**Status keseluruhan:** FOUNDATION / SPECIFICATION  
 **Pembaruan:** 2026-12-29
 
-## Makna status
+Dokumen ini adalah register kondisi repositori. Dokumen ini tidak mengulang spesifikasi teknis; lihat [Peta Sistem](arsitektur/PETA-SISTEM.md), [Story Intelligence](arsitektur/story-intelligence.md), dan [Visual Intelligence](arsitektur/visual-intelligence.md).
 
-| Status | Makna | Bukti minimum |
+## Arti status
+
+| Status | Arti | Bukti minimum |
 |---|---|---|
-| PLANNED | Baru direncanakan | Tujuan dan rencana tertulis |
-| IMPLEMENTED | Artefak/instruksi/kode sudah dibuat | File atau perubahan dapat diperiksa |
-| EXECUTED | Implementasi sudah dijalankan | Catatan eksekusi dan input yang digunakan |
-| VERIFIED | Hasil eksekusi memenuhi kriteria | Hasil aktual, kriteria, bukti, dan pemeriksaan |
-| BLOCKED | Terhenti oleh kendala | Penyebab, dampak, dan kebutuhan untuk membuka blokir |
+| PLANNED | Direncanakan | Tujuan dan rencana |
+| IMPLEMENTED | Artefak dibuat | File/kode dapat diperiksa |
+| EXECUTED | Implementasi dijalankan | Log, input, dan lingkungan eksekusi |
+| VERIFIED | Hasil memenuhi kriteria | Hasil aktual, kriteria, dan bukti |
+| NOT VERIFIED | Belum cukup bukti | Kekurangan bukti dicatat |
+| BLOCKED | Terhenti | Penyebab dan kebutuhan pembukaan blokir |
 
-Status NOT VERIFIED digunakan pada hasil atau pemeriksaan yang belum memiliki bukti memadai. NOT VERIFIED tidak sama dengan PASS.
+Menulis dokumen bukan bukti bahwa sistem telah diimplementasikan. Menyimpan kode bukan bukti bahwa kode berhasil dijalankan. NOT VERIFIED tidak sama dengan PASS.
 
-## Kondisi awal yang telah diaudit
+## Status repositori
 
-Audit baca-saja pada branch main menemukan:
-
-- `.gitignore`: templat Node.js; dipertahankan.
-- `docs/arsitektur/visual-intelligence.md`: spesifikasi desain awal; dipertahankan sebagai sumber materi Visual Intelligence, belum menjadi Skill operasional.
-- Belum ditemukan `README.md`, Skill utama, test suite, engine, atau evidence pada snapshot audit sebelum fondasi ini dibuat.
-
-## Register komponen
-
-| Komponen | Status | Catatan |
+| Komponen | Status | Kondisi yang diketahui |
 |---|---|---|
-| Fondasi repositori | IMPLEMENTED | README, peta sistem, register status, dan direktori dasar dibuat bertahap |
-| Custom Agent Skill utama | PLANNED | Belum ada SKILL.md operasional |
-| 01 Story Intelligence | PLANNED | Sembilan kapabilitas telah disepakati pada tahap desain |
-| 02 Visual Intelligence | PLANNED | Spesifikasi desain ada; belum diimplementasikan/dijalankan |
-| 03 Cinematic Intelligence | PLANNED | Harus memuat protokol continuous camera movement |
-| 04 Animation Intelligence | PLANNED | Belum diimplementasikan |
-| 05 Audio Intelligence | PLANNED | Belum diimplementasikan |
-| 06 Production Intelligence | PLANNED | Belum diimplementasikan |
-| 07 Orchestration Intelligence | PLANNED | Belum diimplementasikan |
-| 08 Quality Assurance | PLANNED | Enam QA gates telah ditetapkan pada blueprint; belum diimplementasikan |
-| Kontrak data bersama | PLANNED | Belum ditetapkan sebagai schema tervalidasi |
-| Test suite Skill | PLANNED | Belum ada eksekusi atau hasil uji |
+| Fondasi repositori dan direktori | IMPLEMENTED | Struktur dasar tersedia |
+| README, peta sistem, status proyek | IMPLEMENTED | Dokumen dasar tersedia |
+| Spesifikasi Story Intelligence | IMPLEMENTED sebagai dokumen | Belum menjadi modul Skill operasional |
+| Spesifikasi Visual Intelligence | IMPLEMENTED sebagai dokumen | Belum menjadi modul Skill operasional |
+| Satu Custom Agent Skill terpadu | PLANNED | \`SKILL.md\` induk belum dibuat |
+| Subsistem 03–08 | PLANNED | Belum diimplementasikan |
+| Kontrak/schema data tervalidasi | PLANNED | Belum dibuat dan diuji |
+| Test fixtures dan evaluator | PLANNED | Belum tersedia sebagai test suite yang dijalankan |
 | Production Engine | PLANNED | Belum ada engine produksi yang terbukti |
-| Rendering target 60 detik | NOT VERIFIED | Belum ada render yang diuji |
-| CI/otomasi | PLANNED | Tidak diasumsikan sebagai renderer utama |
+| Integrasi subsistem | NOT VERIFIED | Belum diuji |
+| Rendering master 60 detik | NOT VERIFIED | Belum ada hasil render yang diverifikasi |
+| CI/otomasi | PLANNED | Belum ditetapkan sebagai bagian implementasi |
 
-## Persyaratan proyek yang mengikat
+## Persyaratan utama
 
-### Output
+**Video:** 60,000 detik; portrait 9:16; 1080×1920; 60 FPS constant/3600 frame; MP4 H.264; AAC-LC 48 kHz stereo; Rec.709; \`FINAL_60FPS.mp4\`.
 
-Target video: 60,000 detik; portrait 9:16; 1080×1920; 60 FPS constant/3600 frame; MP4 H.264; AAC-LC 48 kHz stereo; Rec.709; nama file utama `FINAL_60FPS.mp4`.
+**Visual:** karakter 2D/cutout dalam lingkungan 3D stylized sebagai bahasa visual umum. Cerita menentukan desain setiap episode; tidak ada karakter, pakaian, properti, lokasi, atau lingkungan yang wajib diulang.
 
-Berkas pendukung yang ditargetkan: `CAPTIONS.srt`, master VO, stem SFX/AMB/BGM, thumbnail, metadata publikasi, laporan QA, source, metadata aset, dan production manifest.
+**Kamera:** tidak boleh berhenti sepenuhnya atau menghasilkan still/dead frame. Adegan tenang tetap memiliki micro-movement. Cinematic Intelligence memiliki keputusan kamera final.
 
-### Kamera
+**Cerita:** enam kategori eksplorasi, riset, Fact Ledger, struktur narasi 60 detik, retensi, script, dan Story Canon dirinci dalam [Story Intelligence](arsitektur/story-intelligence.md).
 
-Kamera tidak boleh berhenti sepenuhnya dan tidak boleh menghasilkan still/dead frame. Pergerakan berkesinambungan dapat berupa lintasan utama atau micro-movement yang sesuai konteks. Gerak kamera harus termotivasi secara dramaturgis, memiliki spesifikasi posisi/framing/lintasan/timing/transisi/kontinuitas, dan tidak mengorbankan keterbacaan. Nilai micro-motion adalah titik awal untuk diuji, bukan angka universal. Keputusan kamera final berada pada Cinematic Intelligence; Visual Intelligence memasok kebutuhan spasial dan batas ruang.
+**QA:** enam gerbang proyek adalah Storytelling Intelligence; Script & Prosody; Audio; Visual & Layout; Master & Rendering; Policy & Publishing.
 
-### Bahasa visual
+## Aturan pembaruan
 
-Karakter 2D/cutout berada di lingkungan 3D stylized. Cerita menentukan desain setiap episode. Tidak ada karakter, pakaian, lokasi, properti, palet, komposisi, atau lingkungan yang wajib diulang. Referensi visual hanya menjadi acuan bahasa visual, bukan template konten.
+Setiap perubahan status harus mencatat tanggal, komponen/versi, status lama dan baru, tindakan, input dan lingkungan uji, hasil aktual, kriteria, bukti, kegagalan, serta tindak lanjut.
 
-### Storytelling dan fakta
-
-Audiens utama Indonesia, sekunder global. Cerita harus melalui riset dan Fact Ledger; bedakan VERIFIED FACT, REPORTED CLAIM, INTERPRETATION, DRAMATIZATION, dan UNKNOWN. Jangan menyajikan dialog/pikiran rekaan sebagai fakta. Naskah mengikuti struktur retensi blueprint dan diverifikasi terhadap durasi VO aktual.
-
-### QA
-
-Enam gerbang: Storytelling Intelligence; Script & Prosody; Audio; Visual & Layout; Master & Rendering; Policy & Publishing. Status PASS/FAIL/NOT VERIFIED. Kegagalan kritis tidak boleh dilewati.
-
-## Aturan pembaruan register
-
-Setiap perubahan status wajib mencatat:
-- tanggal;
-- komponen dan versi/commit;
-- status sebelumnya dan status baru;
-- perubahan atau pengujian yang dilakukan;
-- input dan lingkungan uji;
-- hasil aktual dibandingkan kriteria;
-- bukti yang dapat diperiksa;
-- kegagalan, batasan, dan tindak lanjut.
-
-Jangan mengubah status menjadi VERIFIED hanya karena dokumen selesai ditulis atau kode berhasil disimpan.
+Status VERIFIED hanya diberikan setelah seluruh kriteria yang relevan dipenuhi dan bukti dapat diperiksa. Kegagalan kritis tidak boleh disembunyikan atau dilewati.
