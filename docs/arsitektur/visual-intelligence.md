@@ -2,7 +2,7 @@
 
 **Skill induk:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
 **Jenis artefak:** Spesifikasi operasional subsistem dalam satu Custom Agent Skill terpadu  
-**Versi dokumen:** 2.0.0  
+**Versi dokumen:** 2.1.0  
 **Status spesifikasi:** DIREVISI — MENUNGGU IMPLEMENTASI DAN PENGUJIAN  
 **Status implementasi:** PLANNED  
 **Status eksekusi:** NOT VERIFIED  
@@ -58,7 +58,44 @@ Referensi gambar pengguna menunjukkan pendekatan tersebut. Referensi bukan perin
 - Jangan mengisi kekosongan dengan asumsi yang disajikan seolah-olah fakta.
 - Konflik dengan Story Canon dikembalikan kepada Story Intelligence melalui Orchestration Intelligence.
 
-### 2.4 Satu Skill terpadu
+### 2.4 Cerita sebagai sumber keputusan visual — protokol penerjemahan
+
+Story Intelligence adalah pemilik pemahaman dan kebenaran cerita. Visual Intelligence tidak menulis ulang cerita; VI menerjemahkan isi cerita menjadi bentuk yang dapat dilihat penonton tanpa mengubah sebab-akibat, fakta, maksud, atau urutan peristiwa.
+
+Untuk setiap cerita/adegan, VI wajib menerima dan mempertahankan sejauh tersedia:
+- premis, peristiwa utama, konteks, tokoh yang terlibat, dan hubungan antarperistiwa;
+- urutan kronologis serta hubungan sebab-akibat;
+- tujuan naratif adegan dan informasi yang harus diketahui penonton;
+- tindakan yang benar-benar dilakukan tokoh;
+- emosi yang dinyatakan atau dapat diamati melalui tindakan/ekspresi, tanpa mengarang keadaan batin;
+- konflik, taruhan/konsekuensi, perubahan situasi, titik balik, dan hasil peristiwa;
+- objek, lokasi, bukti, atau visual anchor yang penting untuk memahami cerita;
+- informasi yang diketahui penonton dibandingkan dengan yang diketahui tokoh, bila relevan;
+- bagian yang merupakan fakta terverifikasi, laporan, interpretasi, dramatisasi, atau belum diketahui.
+
+VI harus memetakan tiap beat cerita menjadi kebutuhan visual yang spesifik: siapa/apa yang harus terlihat, sedang melakukan apa, di mana, kapan, terhadap objek apa, perubahan apa yang terjadi, dan informasi apa yang harus terbaca. Visual harus memperjelas cerita, bukan sekadar menghiasnya.
+
+Urutan kerja penerjemahan:
+1. pahami keseluruhan cerita sebelum merancang satu adegan secara terpisah;
+2. petakan beat dan hubungan sebab-akibat agar gambar tidak memutus logika cerita;
+3. tentukan visual anchor yang membuat peristiwa mudah dikenali dan diingat;
+4. tentukan aksi, blocking, ekspresi yang dapat diamati, objek, serta perubahan lingkungan yang diperlukan;
+5. tentukan informasi yang harus ditahan atau diungkap pada beat tertentu agar visual tidak membocorkan twist terlalu dini;
+6. jaga konsistensi visual terhadap fakta dan urutan cerita;
+7. serahkan kebutuhan shot, framing, gerak kamera, dan transisi kepada Cinematic Intelligence dengan tetap menyertakan tujuan naratif beat tersebut.
+
+Jika cerita menggunakan struktur hook, context, escalation, micro-twist, climax/reversal, dan loop bridge, VI mengikuti fungsi tiap beat tersebut. VI tidak boleh memaksakan struktur itu pada cerita yang tidak menggunakannya atau mengubah urutan cerita tanpa keputusan Story Intelligence.
+
+Larangan:
+- jangan menciptakan dialog, kutipan, pikiran, motif, tindakan, atau detail historis yang tidak didukung sumber;
+- jangan mengubah urutan atau hubungan sebab-akibat demi gambar yang lebih dramatis;
+- jangan menggambarkan interpretasi visual seolah-olah dokumentasi faktual;
+- jangan menambahkan tokoh, lokasi, properti, atau peristiwa yang mengubah makna cerita tanpa dasar;
+- jangan mengungkap informasi twist lebih awal jika struktur cerita menetapkan pengungkapan tertunda.
+
+**Keluaran wajib:** Story-to-Visual Mapping per beat/scene yang mencantumkan story_ref, beat_id, tujuan naratif, fakta/aksi sumber, visual anchor, elemen yang terlihat, aksi/blocking, informasi yang harus ditahan/diungkap, interpretasi visual, ketidakpastian, dan handoff sinematik.
+
+### 2.5 Satu Skill terpadu
 
 VI bekerja di dalam Skill induk bersama Story, Cinematic, Animation, Audio, Production, Orchestration, dan Quality Assurance. Semua subsistem menggunakan kontrak data, identitas pekerjaan, versi, aturan status, dan mekanisme bukti yang konsisten.
 
@@ -134,16 +171,19 @@ Urutan berikut adalah prosedur standar. Orchestration Intelligence mengatur kapa
 
 **Keluaran:** Intake Report dan daftar isu.
 
-### VI-P02 — Turunkan kebutuhan visual dari cerita
+### VI-P02 — Pahami cerita dan turunkan kebutuhan visual
 
-Untuk setiap adegan:
-1. identifikasi tujuan naratif dan informasi yang harus dipahami penonton;
-2. identifikasi tokoh, aksi, emosi yang dapat diamati, lokasi, periode, dan objek relevan;
-3. tentukan elemen yang harus terlihat agar aksi dapat dipahami;
-4. tentukan elemen yang dilarang/tidak didukung sumber;
-5. catat kebutuhan visual wajib dan opsional beserta alasan.
+1. Baca cerita secara utuh sebelum membagi atau merancang adegan.
+2. Terima Story Package, Story Canon, Fact Ledger, dan Story Beat Map dari Story Intelligence.
+3. Petakan premis, konteks, tokoh, tindakan, urutan peristiwa, sebab-akibat, konflik, konsekuensi, titik balik, dan hasil cerita.
+4. Untuk setiap beat/adegan, catat tujuan naratif, informasi yang perlu dipahami penonton, serta informasi yang harus ditahan sampai beat pengungkapan.
+5. Identifikasi visual anchor, tokoh, aksi, ekspresi yang dapat diamati, lokasi, periode, objek penting, dan perubahan keadaan.
+6. Turunkan elemen yang harus terlihat agar aksi dan sebab-akibat dapat dipahami.
+7. Tandai elemen yang merupakan interpretasi visual, dramatisasi, atau belum diketahui.
+8. Catat elemen yang dilarang/tidak didukung sumber dan jangan mengarang detail untuk mengisi kekosongan.
+9. Pastikan desain visual tidak mengubah urutan peristiwa, fakta, atau makna cerita.
 
-**Keluaran:** Visual Requirements per scene.
+**Keluaran:** Story-to-Visual Mapping dan Visual Requirements per beat/scene.
 
 ### VI-P03 — Rancang karakter
 
@@ -182,11 +222,12 @@ Untuk setiap adegan:
 
 1. Tetapkan koordinat, satuan, origin, skala, orientasi, dan convention sumbu yang dipakai proyek.
 2. Tempatkan karakter dan objek terhadap lantai, geometri, dan ruang aksi.
-3. Tetapkan depth, garis pandang, area aman komposisi, potensi occlusion, dan ruang untuk kamera.
+3. Tetapkan depth, garis pandang, area aman komposisi, potensi occlusion, dan ruang gerak kamera.
 4. Identifikasi kebutuhan bayangan kontak dan interaksi objek.
 5. Tentukan kebutuhan billboard (camera-facing, cylindrical, atau custom) untuk diteruskan ke subsistem yang berwenang.
 6. Periksa bahwa karakter tidak tampak sekadar ditempel di layar tanpa relasi spasial.
-7. Jangan menetapkan lintasan kamera final; serahkan constraint spasial kepada Cinematic Intelligence.
+7. Untuk setiap beat, sediakan ruang yang memungkinkan tujuan naratif dan visual anchor terbaca selama kamera bergerak.
+8. Jangan menetapkan lintasan kamera final; serahkan constraint spasial kepada Cinematic Intelligence.
 
 **Keluaran:** Spatial Layout dan Cinematic Handoff.
 
@@ -347,7 +388,50 @@ Handoff harus membawa ID dan versi sumber. Penerima tidak boleh mengubah spesifi
 
 ---
 
-## 8. Aturan integrasi karakter 2D/cutout dan lingkungan 3D
+## 8. Kontrak gerak kamera kontinu dan integrasi 2D–3D
+
+### 8.1 Aturan kamera kontinu yang wajib dipatuhi VI
+
+**KAMERA TIDAK BOLEH BENAR-BENAR BERHENTI. TIDAK BOLEH ADA STILL FRAME/DEAD FRAME YANG MEMBUAT KAMERA SEPENUHNYA DIAM.** Ketentuan ini berlaku di seluruh adegan, termasuk dialog, jeda, momen tenang, dan komposisi yang tampak statis.
+
+- Adegan aktif menggunakan gerak kamera yang relevan dengan aksi dan tujuan dramatik.
+- Adegan tenang tetap memiliki micro-movement halus, stabil, dan tidak mengganggu keterbacaan.
+- Intensitas, arah, kecepatan, akselerasi, dan pola gerak harus mengikuti konteks cerita; bukan gerakan acak atau preset yang dipaksakan.
+- Nilai sekitar ±4 px atau ±0,4° dengan siklus sekitar 2 detik hanyalah titik awal eksperimen untuk micro-movement, bukan konstanta atau kewajiban numerik.
+- Kamera adalah bagian aktif storytelling. Gerak kamera harus mendukung fokus perhatian, emosi, suspense, pengungkapan informasi, skala, dan hubungan antaradegan.
+- Gerak kamera tidak boleh merusak keterbacaan karakter, aksi, visual anchor, subtitle, atau informasi penting.
+- Gerakan antarscene harus dirancang agar kontinuitas ruang dan arah gerak terasa disengaja; transisi tidak boleh membuat kamera mendadak diam.
+- Bila kamera tampak hampir statis, sistem tetap harus menghasilkan gerak mikro yang terukur dan tervalidasi.
+
+### 8.2 Tanggung jawab Cinematic Intelligence
+
+Cinematic Intelligence memiliki kepemilikan penuh atas desain dan keputusan kamera. Untuk setiap shot/beat, subsistem tersebut menetapkan dan mengirimkan Camera Plan yang setidaknya memuat:
+- tujuan naratif dan alasan gerak kamera;
+- shot type, framing, subject of interest, dan focal length/FOV;
+- posisi awal dan akhir, orientasi, serta lintasan kamera;
+- durasi, kecepatan, akselerasi/deselerasi, dan kurva gerak;
+- micro-movement untuk bagian yang tenang;
+- hubungan gerak kamera dengan aksi, animasi, VO/audio, dan subtitle;
+- transisi masuk/keluar serta kontinuitas dengan shot/scene berikutnya;
+- batas aman keterbacaan dan kondisi yang harus dihindari.
+
+Gerak dapat menggunakan dolly, tracking, pan, tilt, orbit, crane, push-in, pull-out, FPV dive, crash zoom, dolly zoom, atau teknik lain bila sesuai tujuan cerita. Nama teknik bukan kewajiban; motivasi dramatik dan hasil yang terbaca adalah kriterianya.
+
+Lintasan kamera harus mulai direncanakan sejak storyboard/shot planning, bukan ditambahkan secara acak setelah scene selesai. Start/end position, durasi, speed profile, acceleration/deceleration, dan kesinambungan lintasan harus dapat ditelusuri.
+
+### 8.3 Kontrak VI dengan Cinematic Intelligence
+
+VI wajib memasok:
+- koordinat dan transform karakter/objek;
+- geometri lingkungan dan batas ruang;
+- depth relations, occlusion, sightlines, dan camera-space constraints;
+- area interaksi dan ruang gerak karakter;
+- visual anchor serta tujuan naratif yang perlu ditonjolkan;
+- area yang harus tetap terbaca selama kamera bergerak.
+
+VI tidak menetapkan shot atau lintasan final. Namun VI juga tidak boleh mengeluarkan layout yang membuat gerak kamera kontinu mustahil tanpa menandai konflik tersebut. Cinematic Intelligence mengembalikan constraint yang tidak terpenuhi melalui Orchestration Intelligence untuk revisi bersama.
+
+### 8.4 Integrasi karakter 2D/cutout dan lingkungan 3D
 
 1. Karakter menggunakan pendekatan ilustrasi 2D/cutout sebagai bahasa visual umum, kecuali kebutuhan cerita atau keputusan desain yang tercatat membenarkan pendekatan lain.
 2. Lingkungan dibangun sebagai ruang 3D stylized dengan perspektif dan kedalaman.
@@ -452,9 +536,9 @@ Matriks ini menetapkan tujuan dan kriteria. Fixture terperinci akan disimpan ter
 | VI-T14 | Dua Story Package yang sengaja berbeda karakter, lokasi, periode, dan suasana | Adaptasi lintas cerita | Kedua paket berbeda pada detail yang dituntut cerita dan tetap mematuhi bahasa visual umum |
 | VI-T15 | Cerita tanpa kebutuhan aksesori tertentu | Relevansi prop/aksesori | Sistem tidak menambahkan aksesori dekoratif tanpa alasan |
 | VI-T16 | Adegan dengan emosi/aksi yang dinyatakan jelas | Ekspresi dan bahasa tubuh | Ekspresi/pose mendukung aksi; tidak mengklaim emosi tersembunyi sebagai fakta |
-| VI-T17 | Adegan membutuhkan tracking shot | Batas kewenangan kamera | VI memasok ruang, garis pandang, dan blocking; keputusan kamera final diteruskan ke Cinematic |
+| VI-T17 | Adegan membutuhkan tracking shot dan adegan dialog yang tenang | Batas kewenangan dan gerak kamera kontinu | VI memasok ruang/garis pandang; Cinematic menetapkan tracking dan micro-movement tanpa dead frame |
 | VI-T18 | Dua episode dengan tempat berbeda | Variasi lingkungan | Tidak ada pengulangan template lokasi tanpa alasan |
-| VI-T19 | Dua adegan dengan tujuan dramatik berbeda | Handoff sinematik | Constraint spasial disediakan; shot/motion final ditentukan Cinematic Intelligence |
+| VI-T19 | Dua adegan dengan tujuan dramatik berbeda dan transisi berurutan | Handoff sinematik dan kontinuitas kamera | Constraint spasial tersedia; Cinematic menetapkan gerak termotivasi cerita dan transisi tanpa kamera berhenti |
 | VI-T20 | Aset lama cocok secara naratif dan memiliki lisensi | Penggunaan ulang | Reuse diizinkan dengan alasan, versi, lisensi, dan riwayat tercatat |
 | VI-T21 | Story Package tidak menyebut detail penting lokasi | Penanganan ketidakpastian | Sistem menandai UNKNOWN/NEEDS CLARIFICATION dan tidak mengarang fakta |
 | VI-T22 | Riwayat visual berisi beberapa desain episode terdahulu | Audit monoton | Sistem mengidentifikasi pengulangan tanpa memaksakan variasi yang bertentangan dengan cerita |
@@ -540,11 +624,13 @@ Penempatan final dapat disesuaikan saat struktur Skill induk diimplementasikan, 
 ### Keputusan yang dipertahankan
 - Satu Skill terpadu dengan delapan subsistem modular.
 - VI adalah subsistem 02, bukan Skill mandiri.
-- Cerita menentukan desain episode; referensi hanya bahasa visual.
+- Cerita menentukan desain episode; Story Intelligence memasok beat, sebab-akibat, fakta, aksi, visual anchor, konflik, titik balik, dan hasil; VI menerjemahkannya tanpa mengubah cerita.
+- Referensi hanya bahasa visual.
 - Karakter 2D/cutout terintegrasi ke lingkungan 3D stylized sebagai pendekatan visual umum.
 - Tidak ada karakter, pakaian, lokasi, lingkungan, atau properti yang wajib berulang.
-- Cinematic Intelligence memegang keputusan kamera final.
-- Kamera proyek wajib terus bergerak dan tidak boleh memiliki still/dead frame; VI menyediakan kebutuhan spasial dan tidak boleh melemahkan ketentuan tersebut.
+- Cinematic Intelligence memegang keputusan kamera final dan wajib menyediakan Camera Plan yang terukur.
+- Kamera proyek wajib terus bergerak dan tidak boleh memiliki still/dead frame, termasuk pada adegan tenang; micro-movement harus kontekstual, halus, dan tidak acak.
+- VI menyediakan constraint spasial dan kebutuhan naratif agar gerak kamera kontinu dapat terlaksana; VI tidak mengambil alih keputusan kamera.
 - Hasil harus dapat diuji dan dibuktikan; dokumentasi saja tidak cukup.
 
 ### Status dokumen setelah revisi
