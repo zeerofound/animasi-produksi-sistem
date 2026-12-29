@@ -103,7 +103,7 @@ Story Canon menjadi sumber kebenaran untuk:
 - **Event Canon:** peristiwa, tindakan, konsekuensi.
 - **Location Canon:** tempat dan konteks yang diketahui.
 - **Timeline Canon:** urutan dan waktu peristiwa.
-- **Fact Canon:** klaim beserta status bukti.
+- **Fact Canon:** referensi `claim_id` dari FactLedger; bukti dan status verifikasi tetap dimiliki FactLedger.
 - **Narrative Canon:** hal yang telah ditetapkan dalam cerita dan kesinambungannya.
 
 Narrative Memory & Continuity Control menjaga referensi canon sepanjang proses. Perubahan canon wajib mencatat before/after, alasan, sumber, dampak pada adegan/aset/subsistem lain, versi, dan status persetujuan. Story Intelligence pemilik perubahan canon; subsistem lain tidak boleh mengubahnya diam-diam.
