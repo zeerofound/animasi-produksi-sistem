@@ -34,9 +34,24 @@ Menulis dokumen bukan bukti bahwa sistem telah diimplementasikan. Menyimpan kode
 | Kontrak/schema data tervalidasi | PLANNED | Belum dibuat dan diuji |
 | Test fixtures dan evaluator | PLANNED | Belum tersedia sebagai test suite yang dijalankan |
 | Production Engine | PLANNED | Belum ada engine produksi yang terbukti |
+| Audio processing & word alignment | PLANNED | Provider, dukungan bahasa, dan akurasi alignment belum diuji |
+| Procedural scene builder & code synthesis | PLANNED | Runtime/engine belum dipilih atau diuji |
+| Render, FFmpeg assembly & final file QA | PLANNED | Belum ada pipeline atau MP4 final yang diverifikasi |
+| Vision-based QA & controlled repair loop | PLANNED | Belum ada evaluator visual dan siklus perbaikan yang diuji |
 | Integrasi subsistem | NOT VERIFIED | Belum diuji |
 | Rendering master 60 detik | NOT VERIFIED | Belum ada hasil render yang diverifikasi |
 | CI/otomasi | PLANNED | Belum ditetapkan sebagai bagian implementasi |
+
+## Alur produksi empat fase
+
+| Fase | Isi | Status aktual |
+|---|---|---|
+| 1. Hulu — Story Intelligence | Riset, FactLedger, StoryCanon, retensi, script, validasi | Spesifikasi dokumen tersedia; implementasi dan tes belum diverifikasi |
+| 2. Jantung — StoryPackage | Enam modul, referensi versi, validasi, handoff | Spesifikasi tersedia; schema mesin dan validator belum dibuat |
+| 3. Hilir — Production Execution | Audio-first, alignment, procedural scene/code synthesis, kamera, animasi, animatic | Engine dan runtime belum tersedia/terverifikasi |
+| 4. Gerbang akhir — QA & Final Assembly | QA, repair loop, final render, FFmpeg assembly, pemeriksaan MP4 | Belum dieksekusi atau diverifikasi |
+
+Empat fase adalah alur kerja, bukan subsistem baru. Tetap hanya ada satu Skill terpadu dan delapan subsistem. Komponen seperti Audio Processing/Word Alignment, Procedural Scene Builder, Render/Assembly Engine, dan Vision-Based QA/Repair Loop merupakan kapabilitas/komponen implementasi di dalam subsistem serta Production Engine, bukan Skill tambahan.
 
 ## Persyaratan utama
 
@@ -48,7 +63,7 @@ Menulis dokumen bukan bukti bahwa sistem telah diimplementasikan. Menyimpan kode
 
 **Cerita:** sembilan kapabilitas Story Intelligence, FactLedger, Story Canon, dan kontrak enam modul StoryPackage dirinci dalam [Story Intelligence](arsitektur/story-intelligence.md) dan [StoryPackage](arsitektur/story-package.md).
 
-**QA:** lima audit dalam StoryPackage memeriksa kesiapan dan integritas handoff. Enam QA gates proyek pada Peta Sistem/Status Proyek mencakup pemeriksaan tingkat produksi yang lebih luas; keduanya berbeda cakupan dan tidak saling menggantikan.
+**QA:** lima audit dalam Modul 6 StoryPackage memeriksa kesiapan dan integritas handoff. Enam QA gates proyek mencakup pemeriksaan tingkat produksi dan delivery yang lebih luas; keduanya berbeda cakupan dan tidak saling menggantikan. Vision-based detection, automated repair, regression, final render, dan FFmpeg assembly masih PLANNED sampai tersedia bukti eksekusi.
 
 ## Aturan pembaruan
 
