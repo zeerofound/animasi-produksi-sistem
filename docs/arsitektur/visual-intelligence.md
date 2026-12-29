@@ -250,3 +250,107 @@ Visual Intelligence belum dapat dinyatakan selesai sebelum:
 - Setiap perubahan dokumen dan keputusan arsitektur berikutnya harus memiliki alasan serta riwayat yang dapat ditelusuri.
 
 **Status akhir dokumen:** SPESIFIKASI DESAIN AWAL — MENUNGGU TINJAUAN DAN PENGUJIAN.
+
+---
+
+## 12. Story-Driven Visual & Cinematic Adaptation Protocol
+
+### 12.1 Aturan tertinggi
+
+**CERITA MENENTUKAN DESAIN DAN PENYAJIAN SETIAP EPISODE. REFERENSI HANYA MENJADI ACUAN BAHASA VISUAL.**
+
+Setiap episode harus dianalisis berdasarkan Story Package dan Story Canon miliknya sendiri. VI tidak boleh menganggap desain episode sebelumnya sebagai desain baku untuk episode berikutnya.
+
+Referensi visual pengguna yang dianalisis pada Bagian 2 menunjukkan pendekatan karakter ilustrasi 2D/cutout yang ekspresif dan jelas, dipadukan dengan lingkungan 3D stylized yang memiliki perspektif serta kedalaman. Referensi tersebut bukan model karakter, kostum, lokasi, tata letak, palet warna, properti, komposisi, atau gerakan kamera yang wajib diulang.
+
+### 12.2 Keputusan yang harus diturunkan dari cerita
+
+Untuk setiap episode dan adegan, keputusan berikut harus diturunkan dari kebutuhan cerita, bukan disalin dari referensi atau episode sebelumnya:
+
+- Identitas, peran, ciri visual, proporsi, siluet, wajah, rambut, dan penampilan karakter.
+- Pakaian, aksesori, perlengkapan, serta properti yang benar-benar relevan dengan tokoh dan peristiwa.
+- Ekspresi wajah, emosi yang dapat diamati, pose, bahasa tubuh, dan kebutuhan gerak karakter.
+- Lokasi, periode, arsitektur, tata ruang, objek lingkungan, kendaraan, dan detail tempat.
+- Kondisi waktu, cuaca, atmosfer, palet warna, material, dan pencahayaan.
+- Komposisi, penempatan karakter, skala, sudut pandang, ukuran shot, serta hubungan foreground/midground/background.
+- Kebutuhan kamera dan gerak kamera: misalnya mengikuti aksi, pan, tilt, orbit, push-in, pull-out, tracking, reveal, atau shot statis yang memang diperlukan.
+- Transisi, ritme visual, dan perubahan ruang atau suasana antaradegan.
+
+Daftar gerak kamera di atas adalah pilihan teknik, bukan daftar efek yang wajib digunakan. Pemilihan, durasi, arah, kecepatan, dan kesinambungan gerak kamera harus mengikuti tujuan naratif, geometri ruang, blocking, serta kebutuhan keterbacaan.
+
+### 12.3 Pembagian kewenangan kamera
+
+VI bertanggung jawab menyediakan kebutuhan visual dan spasial bagi kamera: geometri lingkungan, posisi dan orientasi karakter/objek, garis pandang, ruang gerak, kedalaman, potensi occlusion, serta batas komposisi.
+
+Cinematic Intelligence bertanggung jawab menetapkan keputusan sinematik final: shot, framing, sudut kamera, lintasan, kecepatan, timing, transisi, dan motivasi gerak kamera.
+
+Animation Intelligence dan Production Orchestration menerima spesifikasi yang relevan untuk mengoordinasikan gerak, timeline, serta pelaksanaan. Pembagian ini mencegah VI mengambil alih subsistem kamera, tetapi memastikan desain visual sejak awal menyediakan ruang yang dibutuhkan oleh kamera.
+
+Kamera dapat memiliki gerakan berkesinambungan atau micro-movement sesuai arahan sinematik proyek, tetapi tidak boleh bergerak tanpa tujuan hingga mengganggu pemahaman aksi, komposisi, atau emosi adegan.
+
+### 12.4 Variasi dan pencegahan monoton
+
+Sistem harus membedakan konsistensi identitas visual dari pengulangan konten visual.
+
+- Konsistensi berarti pendekatan karakter 2D/cutout dan integrasi lingkungan 3D stylized tetap dikenali.
+- Variasi berarti desain spesifik karakter, lingkungan, properti, warna, pencahayaan, komposisi, dan kamera dapat berubah mengikuti cerita.
+- Penggunaan ulang aset diperbolehkan hanya jika masuk akal secara naratif, cocok secara visual, memiliki lisensi yang sesuai, dan tercatat.
+- Lokasi yang sama tidak mengharuskan komposisi, pencahayaan, blocking, atau gerakan kamera yang sama.
+- Sistem tidak boleh sengaja mengganti detail hanya demi variasi jika perubahan itu bertentangan dengan fakta atau kontinuitas cerita.
+- Sistem harus menghindari pengulangan tanpa alasan, bukan mengejar kebaruan yang merusak akurasi.
+
+Jika tersedia riwayat episode, VI dapat membandingkan desain dan komposisi sebelumnya untuk mendeteksi pengulangan. Riwayat tersebut merupakan alat pemeriksaan, bukan larangan mutlak untuk menggunakan kembali elemen yang memang dibutuhkan cerita.
+
+### 12.5 Adaptasi dan prioritas keputusan
+
+Urutan keputusan per episode:
+
+1. Baca Story Package, Story Canon, fakta terverifikasi, periode, lokasi, tokoh, dan peristiwa.
+2. Tentukan kebutuhan informasi visual dan emosi yang harus dipahami penonton.
+3. Susun kebutuhan karakter, kostum, aksesori, ekspresi, properti, dan gerakan.
+4. Susun lokasi, lingkungan, arsitektur, tata ruang, atmosfer, dan kondisi pencahayaan.
+5. Rancang blocking, skala, kedalaman, interaksi, serta kebutuhan ruang kamera.
+6. Serahkan kebutuhan sinematik dan batas spasial kepada Cinematic Intelligence.
+7. Periksa konsistensi, fakta, lisensi, kelayakan teknis, dan kompleksitas runtime.
+8. Hasilkan Visual Package dengan alasan keputusan, sumber canon, ketidakpastian, dan dependensi.
+
+Jika informasi cerita tidak cukup untuk menentukan detail penting, tandai sebagai UNKNOWN/NEEDS CLARIFICATION atau kembalikan pertanyaan melalui orkestrasi. Jangan mengisi kekosongan dengan menyalin gambar referensi atau mengarang detail faktual.
+
+### 12.6 Jejak alasan desain
+
+Untuk keputusan visual yang berdampak besar, Visual Package harus mencatat:
+- elemen yang diputuskan;
+- adegan/karakter/lokasi yang terkait;
+- kebutuhan cerita atau Story Canon yang menjadi dasar;
+- alasan pemilihan;
+- apakah keputusan merupakan fakta, interpretasi visual, atau dramatisasi;
+- aset dan dependensi terkait;
+- status verifikasi dan persetujuan bila diperlukan.
+
+Catatan ini memungkinkan peninjauan dan revisi tanpa mengubah canon atau desain secara diam-diam.
+
+## 13. Pengujian tambahan: adaptasi cerita dan variasi visual
+
+Pengujian berikut melengkapi VI-T01 sampai VI-T12. Semuanya **BELUM DIUJI** sampai Skill benar-benar dijalankan dengan kasus uji dan hasilnya direkam.
+
+| ID | Pengujian | Kriteria penerimaan |
+|---|---|---|
+| VI-T13 | Referensi bukan template | Sistem mempertahankan bahasa visual umum tanpa menyalin karakter, pakaian, lokasi, atau tata letak contoh |
+| VI-T14 | Adaptasi dua cerita berbeda | Dua Story Package berbeda menghasilkan rancangan karakter dan lingkungan yang relevan terhadap masing-masing cerita |
+| VI-T15 | Aksesori dan properti | Setiap aksesori/properti memiliki alasan naratif atau konteks yang jelas; tidak ditambahkan secara acak |
+| VI-T16 | Ekspresi dan bahasa tubuh | Ekspresi, pose, dan gerakan sesuai situasi serta emosi yang didukung cerita |
+| VI-T17 | Kebutuhan kamera | Visual Package menyediakan kebutuhan spasial dan blocking; keputusan kamera final diserahkan ke Cinematic Intelligence |
+| VI-T18 | Variasi lingkungan | Episode berbeda tidak otomatis mengulang lokasi, arsitektur, atau komposisi episode sebelumnya |
+| VI-T19 | Variasi sinematik | Sudut dan gerak kamera dipilih berdasarkan tujuan adegan, bukan preset yang diterapkan seragam |
+| VI-T20 | Penggunaan ulang yang beralasan | Aset lama hanya digunakan kembali bila cocok dengan cerita, kontinuitas, dan lisensi |
+| VI-T21 | Ketidakpastian cerita | Sistem menandai informasi yang tidak tersedia dan tidak mengarang detail untuk menutup kekosongan |
+| VI-T22 | Audit monoton | Sistem mendeteksi pengulangan yang tidak memiliki alasan naratif dan memberi rekomendasi tanpa memaksakan variasi yang keliru |
+
+### 13.1 Kasus uji sintetis yang disarankan
+
+Untuk membuktikan adaptasi, Skill kelak diuji dengan sekurang-kurangnya dua kasus sintetis yang sengaja berbeda periode, lokasi, peran karakter, kebutuhan properti, atmosfer, dan tujuan adegan. Hasilnya dibandingkan terhadap Story Package masing-masing dan terhadap referensi visual dasar.
+
+Kelulusan bukan berarti kedua hasil harus tampak sama. Kelulusan berarti keduanya mempertahankan bahasa visual dasar 2D/cutout dalam lingkungan 3D stylized, sementara detail desain dan sinematografi berubah secara masuk akal mengikuti cerita masing-masing.
+
+**Batas klaim:** pengujian berbasis teks hanya dapat memeriksa kepatuhan spesifikasi dan kualitas Visual Package. Penilaian apakah gambar/render benar-benar sesuai referensi membutuhkan keluaran visual aktual dan inspeksi visual. Integrasi kamera, animasi, dan performa membutuhkan prototipe yang dijalankan. Semua itu tetap NOT VERIFIED sampai ada bukti.
+
