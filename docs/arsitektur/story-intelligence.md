@@ -6,7 +6,7 @@
 **Status implementasi:** PLANNED  
 **Status pengujian:** NOT VERIFIED
 
-Story Intelligence adalah pemilik pemahaman cerita dan sumber kebenaran naratif. Modul ini mengubah masukan menjadi paket cerita 60 detik yang akurat, menarik, mudah dipahami, dapat divisualisasikan, dan siap diteruskan ke produksi. Modul ini bukan Skill terpisah dan bukan engine produksi.
+Story Intelligence adalah pemilik pemahaman cerita dan sumber kebenaran naratif pada Fase 1 (Hulu). Modul ini mengubah ide menjadi fondasi cerita yang akurat, menarik, mudah dipahami, dapat divisualisasikan, dan siap disusun ke StoryPackage pada Fase 2. Modul ini bukan Skill terpisah dan bukan engine produksi.
 
 ## 1. Tanggung jawab
 
@@ -81,9 +81,11 @@ Retensi harus membantu pemahaman, bukan mengorbankan akurasi. Timing dan urutan 
 
 ## 6. Script dan suara
 
-Jumlah kata ditentukan oleh durasi VO aktif, kecepatan bicara, pelafalan, prosodi, jeda, dan kebutuhan intelligibility. **135–155 kata hanya guideline awal**, bukan target wajib atau batas mutlak.
+Jumlah kata ditentukan oleh durasi VO aktif, kecepatan bicara, pelafalan, prosodi, jeda, dan kebutuhan intelligibility. **135–155 kata hanya guideline awal**, bukan target wajib, batas, atau syarat penerimaan. Field `target_vo_words` pada StoryPackage, bila digunakan, hanya estimasi perencanaan.
 
-VO aktual menjadi master clock sinkronisasi final. Jika durasi VO berbeda, Story/Audio/Production menyelaraskan naskah, timing, dan scene; jumlah kata tidak menjamin durasi 60 detik.
+Setelah VO direkam atau disintesis, Audio Intelligence memproses jeda yang tidak diperlukan tanpa menghapus jeda dramatik atau jeda yang memang ditetapkan naskah. Audio kemudian menjalankan word-level alignment bila teknologi dan bahasa mendukungnya. Timestamp hasil alignment dikonversi ke frame 60 FPS dan divalidasi; alignment yang gagal atau tidak akurat harus ditandai, bukan dianggap benar.
+
+VO final beserta alignment yang telah diperiksa menjadi acuan sinkronisasi audio-visual. Jika durasi VO berbeda dari estimasi, Story/Audio/Production menyelaraskan naskah, timing, dan scene. Jumlah kata tidak menjamin durasi 60 detik.
 
 Script harus jelas saat didengar sekali, menjaga sebab-akibat, membangun ketegangan, memberi payoff yang didukung cerita, dan menghindari pengulangan/detail yang tidak membantu. Gaya narasi deadpan staccato menjadi acuan performa yang disesuaikan dengan cerita, bukan aturan yang mengalahkan kejelasan.
 
@@ -113,7 +115,7 @@ Narrative Memory & Continuity Control menjaga referensi canon sepanjang proses. 
 
 ## 9. Handoff melalui StoryPackage
 
-StoryPackage adalah kontrak handoff enam modul yang ditetapkan dalam [spesifikasi StoryPackage](story-package.md). Paket harus berversi dan merujuk ID/versi FactLedger serta Story Canon, bukan menyalin bukti atau membuat sumber kebenaran tandingan.
+StoryPackage adalah kontrak data tunggal untuk handoff pada Fase 2, terdiri dari enam modul yang ditetapkan dalam [spesifikasi StoryPackage](story-package.md). Istilah kontrak data tunggal tidak berarti StoryPackage mengambil alih kepemilikan fakta atau kontinuitas: FactLedger tetap pemilik bukti/verifikasi, StoryCanon tetap pemilik kontinuitas. Paket harus merujuk ID/versi keduanya, bukan menyalin bukti atau membuat sumber kebenaran tandingan. `ACCEPTED` berarti siap diserahkan ke Fase 3, bukan berarti eksekusi produksi atau render berhasil.
 
 Isi handoff naratif minimal mencakup:
 - identitas cerita, premis, ringkasan, dan tujuan;
