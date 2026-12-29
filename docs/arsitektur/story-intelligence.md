@@ -45,7 +45,9 @@ Label klaim:
 - **DRAMATIZATION:** penyederhanaan atau rekonstruksi naratif yang bukan klaim fakta.
 - **UNKNOWN:** belum diketahui atau bukti tidak memadai.
 
-Field minimum: \`claim_id\`, \`claim\`, \`source\`, \`source_type\`, \`evidence\`, \`confidence\`, \`verification_status\`, \`notes\`.
+Field minimum: `claim_id`, `claim`, `source`, `source_type`, `evidence`, `confidence`, `verification_status`, `notes`.
+
+FactLedger adalah satu-satunya pemilik sumber, bukti, confidence, dan status verifikasi fakta. Story Canon tidak menyalin data tersebut; Fact Canon hanya menyimpan referensi `claim_id` FactLedger.
 
 Jangan menciptakan kutipan, dialog, pikiran, motif, atau tindakan lalu menyajikannya sebagai fakta. Jangan mengubah kronologi/sebab-akibat atau menutup kekosongan sumber dengan dugaan. Jika klaim penting belum kuat, revisi atau keluarkan dari narasi.
 
@@ -61,28 +63,29 @@ Gunakan pemeriksaan:
 
 Skor tidak mengalahkan fakta. Ide sensasional dengan bukti lemah tidak dipilih.
 
-## 5. Arsitektur narasi 60 detik
+## 5. Retention Architecture — tujuh Micro-Beat
 
-| Waktu | Fungsi |
-|---|---|
-| 00:00–00:03.5 | Hook |
-| 00:03.5–00:14 | Context |
-| 00:14–00:28 | Escalation |
-| 00:28–00:40 | Micro-twist atau perkembangan penting |
-| 00:40–00:54 | Climax/Reversal |
-| 00:54–01:00 | Loop Bridge/ending |
+Tujuh Micro-Beat adalah pola utama untuk merancang retensi, bukan template waktu yang kaku:
 
-Ini kerangka acuan, bukan formula kaku. Durasi/urutan dapat disesuaikan bila cerita menuntut. Twist tidak dipaksakan jika fakta tidak mendukungnya.
+1. **In-Medias-Res Hook:** curiosity gap langsung melalui subjek, aksi/problem, dan constraint.
+2. **Visual Anchor & Stakes:** objek/situasi konkret dan konsekuensi yang dipertaruhkan.
+3. **False Assumption:** asumsi yang masuk akal diperlihatkan lalu diuji atau dipatahkan bila fakta mendukung.
+4. **Escalation & Compression:** constraint atau konsekuensi meningkat; informasi disampaikan efisien.
+5. **Pre-Reveal Silence & Pivot:** jeda atau perubahan pola sebelum pengungkapan, jika sesuai cerita.
+6. **Mechanistic Payoff:** mekanisme/penyebab hasil dijelaskan secara konkret.
+7. **Guillotine Ending / Seamless Loop:** penutup kuat atau jembatan loop tanpa sign-off generik.
 
-Teknik yang dapat digunakan bila sesuai: curiosity gap, delayed revelation, dramatic irony, false resolution, escalation, strategic pause, suspense, dan seamless loop. Teknik harus membantu pemahaman/retensi, bukan menipu penonton.
+Beat dapat diubah durasi, digabung, disesuaikan, atau tidak digunakan bila cerita menuntut. Tidak semua cerita memerlukan false assumption, twist, atau silence. Setiap beat menetapkan metode penyampaian—VO, visual, aksi, suara, atau kombinasi; VO tidak wajib pada setiap beat.
+
+Retensi harus membantu pemahaman, bukan mengorbankan akurasi. Timing dan urutan mengikuti kebutuhan cerita; jangan memaksakan beat yang tidak didukung fakta.
 
 ## 6. Script dan suara
 
-Target awal script **135–155 kata** untuk 60 detik. Angka ini pedoman, bukan batas mutlak. Kecepatan bicara, pelafalan, jeda, prosodi, dan intelligibility harus diperiksa melalui VO aktual.
+Jumlah kata ditentukan oleh durasi VO aktif, kecepatan bicara, pelafalan, prosodi, jeda, dan kebutuhan intelligibility. **135–155 kata hanya guideline awal**, bukan target wajib atau batas mutlak.
 
-VO aktual menjadi **master clock** sinkronisasi final. Jika durasi VO berbeda, Story/Audio/Production menyelaraskan naskah, timing, dan scene; jangan menganggap jumlah kata menjamin durasi.
+VO aktual menjadi master clock sinkronisasi final. Jika durasi VO berbeda, Story/Audio/Production menyelaraskan naskah, timing, dan scene; jumlah kata tidak menjamin durasi 60 detik.
 
-Script harus jelas saat didengar sekali, menjaga sebab-akibat, membangun ketegangan, memberi payoff yang didukung cerita, dan menghindari pengulangan/detail yang tidak membantu.
+Script harus jelas saat didengar sekali, menjaga sebab-akibat, membangun ketegangan, memberi payoff yang didukung cerita, dan menghindari pengulangan/detail yang tidak membantu. Gaya narasi deadpan staccato menjadi acuan performa yang disesuaikan dengan cerita, bukan aturan yang mengalahkan kejelasan.
 
 ## 7. Validasi cerita
 
@@ -108,20 +111,22 @@ Story Canon menjadi sumber kebenaran untuk:
 
 Narrative Memory & Continuity Control menjaga referensi canon sepanjang proses. Perubahan canon wajib mencatat before/after, alasan, sumber, dampak pada adegan/aset/subsistem lain, versi, dan status persetujuan. Story Intelligence pemilik perubahan canon; subsistem lain tidak boleh mengubahnya diam-diam.
 
-## 9. Handoff ke Visual Intelligence
+## 9. Handoff melalui StoryPackage
 
-Story Package berversi sekurang-kurangnya berisi:
+StoryPackage adalah kontrak handoff enam modul yang ditetapkan dalam [spesifikasi StoryPackage](story-package.md). Paket harus berversi dan merujuk ID/versi FactLedger serta Story Canon, bukan menyalin bukti atau membuat sumber kebenaran tandingan.
+
+Isi handoff naratif minimal mencakup:
 - identitas cerita, premis, ringkasan, dan tujuan;
-- Fact Ledger dan referensi sumber;
-- tokoh, peran, relasi, dan fakta relevan;
-- urutan beat, aksi, sebab-akibat, konflik, konsekuensi, titik balik;
+- referensi FactLedger dan sumber;
+- tokoh, peran, relasi, serta fakta relevan;
+- urutan beat, aksi, sebab-akibat, konflik, konsekuensi, dan titik balik;
 - tujuan naratif setiap beat;
 - informasi yang diketahui penonton dan yang harus ditahan;
 - visual anchor dan kebutuhan visual dari cerita;
 - script dan referensi segmen VO;
 - Story Canon, ketidakpastian, serta batas dramatisasi/kebijakan.
 
-Visual Intelligence menerjemahkan paket menjadi desain visual, tanpa mengubah fakta, urutan, atau makna. Cinematic Intelligence menentukan shot dan gerak kamera.
+Informasi ini ditempatkan pada field yang sesuai dalam enam modul StoryPackage, bukan dijadikan modul tambahan. Visual Intelligence menerjemahkan paket menjadi desain visual tanpa mengubah fakta, urutan, atau makna. Cinematic Intelligence menentukan shot dan gerak kamera.
 
 ## 10. Kasus uji dan penerimaan
 
@@ -133,9 +138,9 @@ Kasus uji awal (belum dieksekusi):
 - **SI-T05:** script diuji terhadap durasi dan VO aktual; 135–155 kata bukan jaminan 60 detik.
 - **SI-T06:** dua cerita berbeda menghasilkan beat dan visual anchor sesuai masing-masing.
 - **SI-T07:** perubahan Story Canon menghasilkan change record dan dampak kontinuitas.
-- **SI-T08:** Story Package tidak lengkap ditandai, tidak diteruskan seolah valid.
+- **SI-T08:** StoryPackage tidak lengkap ditandai, tidak diteruskan seolah valid.
 - **SI-T09:** enam audit dilakukan dan klaim penting memiliki status bukti.
-- **SI-T10:** Visual Intelligence menerima Story Package tanpa perubahan makna/urutan.
+- **SI-T10:** Visual Intelligence menerima StoryPackage tanpa perubahan makna/urutan.
 
 Setiap hasil mencatat test ID/versi, Skill commit, fixture, langkah, expected/actual result, PASS/FAIL/NOT VERIFIED, dan evidence reference.
 
