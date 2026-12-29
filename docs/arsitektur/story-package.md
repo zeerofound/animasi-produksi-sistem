@@ -50,6 +50,8 @@ Tujuh Micro-Beat utama: In-Medias-Res Hook; Visual Anchor & Stakes; False Assump
 
 Urutan dan durasi beat bersifat fleksibel mengikuti cerita. Beat dapat digabung, diperpanjang, dipersingkat, atau disesuaikan. Bukan template waktu yang kaku. Setiap beat menjelaskan metode penyampaian—VO, visual, aksi, suara, atau kombinasi. VO tidak wajib pada setiap beat.
 
+Isi handoff naratif minimal: ringkasan dan tujuan, tokoh/relasi, urutan aksi dan sebab-akibat, konflik/konsekuensi/titik balik, tujuan beat, informasi yang diungkap atau ditahan, visual anchor, ketidakpastian, serta batas dramatisasi/kebijakan.
+
 ### 2.2 Phonetic & Cadence Script
 
 Field inti:
@@ -70,7 +72,7 @@ Field inti:
 
 Mencakup karakter 2D, pose, ekspresi, rig, environment 3D, properti, lighting, material, dan motion graphics sesuai kebutuhan cerita. Tidak ada desain karakter, pakaian, lokasi, properti, atau lingkungan yang wajib digunakan ulang pada setiap episode.
 
-Status ketersediaan: `AVAILABLE`, `TO_CREATE`, `IN_PROGRESS`, `BLOCKED`. Status harus sesuai bukti aktual. Rencana aset tidak berarti aset sudah dibuat. Untuk karakter 2D, `castShadow` tidak otomatis menghasilkan bayangan fisik; metode bayangan mengikuti kemampuan engine dan harus diuji.
+Status aset bersama: `PLANNED`, `IN_PROGRESS`, `AVAILABLE`, `VALIDATED`, `BLOCKED`. `AVAILABLE` memerlukan bukti keberadaan; `VALIDATED` memerlukan pemeriksaan kesesuaian, integritas, kompatibilitas, dan lisensi. Rencana aset tidak berarti aset sudah dibuat. Untuk karakter 2D, `castShadow` tidak otomatis menghasilkan bayangan fisik; metode bayangan mengikuti kemampuan engine dan harus diuji.
 
 ### 2.4 Sonic Architecture & SFX Cue Sheet
 
