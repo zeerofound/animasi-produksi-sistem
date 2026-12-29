@@ -10,7 +10,7 @@ Visual Intelligence (VI) menerjemahkan Story Package dan Story Canon menjadi ran
 
 ## 1. Tujuan dan batas tanggung jawab
 
-VI menghasilkan desain karakter, spesifikasi rig, lingkungan, properti, ruang, cahaya/material, kebutuhan aset, kontinuitas, dan Visual Package.
+VI menghasilkan desain karakter, spesifikasi rig, lingkungan, properti, ruang, cahaya/material, kebutuhan aset, kontinuitas, dan Visual Package untuk Fase 3 (Hilir). VI juga menyusun spesifikasi procedural scene-building yang dapat diterjemahkan menjadi kode oleh Production Engine.
 
 VI tidak mengubah fakta, urutan, sebab-akibat, atau Story Canon; tidak mengarang detail yang tidak didukung cerita; tidak menetapkan shot/lintasan kamera final; tidak menyatakan aset tersedia tanpa bukti; dan tidak mengklaim kualitas/performa tanpa pengujian aktual.
 
@@ -41,8 +41,9 @@ Paket visual tidak berarti aset telah dibuat. Status aset harus dinyatakan: PLAN
 3. **Character & rig:** rancang identitas, siluet, proporsi, wajah, pakaian, aksesori, ekspresi, bagian rig, pivot, dan batas gerak sesuai kebutuhan aksi.
 4. **Environment & props:** turunkan lokasi, periode, arsitektur, ruang, objek, material, cuaca, dan atmosfer dari cerita.
 5. **Spatial & lighting:** tetapkan koordinat/satuan, posisi, skala, depth, sightline, occlusion, ruang gerak, cahaya, dan material.
-6. **Assets & continuity:** catat ID, sumber, lokasi file, versi, lisensi, dependensi, status; periksa kontinuitas antaradegan dan episode.
-7. **Complexity & validation:** optimasi hanya berdasarkan profiling runtime; validasi referensi, field, alasan desain, ketidakpastian, dan konflik sebelum menerbitkan Visual Package.
+6. **Procedural scene specification:** tetapkan struktur scene, geometri, material, posisi/transform, billboard atau image plane karakter 2D bila sesuai, kebutuhan shadow/cast shadow, ekspresi/stepped keyframe, dan relasi objek. Spesifikasi ini menjadi input code-synthesis; VI tidak mengklaim kode telah dieksekusi atau scene telah dirender.
+7. **Assets & continuity:** catat ID, sumber, lokasi file, versi, lisensi, dependensi, status; periksa kontinuitas antaradegan dan episode.
+8. **Complexity & validation:** optimasi hanya berdasarkan profiling runtime; validasi referensi, field, alasan desain, ketidakpastian, dan konflik sebelum menerbitkan Visual Package.
 
 Setiap keputusan penting harus dapat ditelusuri ke Story Package/Canon, scene, alasan, status ketidakpastian, dan referensi aset.
 
@@ -70,7 +71,7 @@ Kapabilitas tersebut adalah modul internal subsistem VI, bukan Skill tambahan.
 
 Cinematic Intelligence memiliki keputusan final untuk shot, framing, focal length/FOV, posisi, lintasan, durasi, speed profile, akselerasi, micro-movement, transisi, dan kontinuitas kamera. Setiap shot harus memiliki tujuan naratif dan Camera Plan yang dapat ditelusuri.
 
-VI memasok koordinat/transform, geometri, posisi karakter/objek, depth, sightline, occlusion, interaction zones, ruang kamera, visual anchor, dan area yang harus tetap terbaca. VI tidak menetapkan lintasan final, tetapi wajib menandai layout yang menghalangi kamera bergerak kontinu.
+VI memasok koordinat/transform, geometri, posisi karakter/objek, depth, sightline, occlusion, interaction zones, ruang kamera, visual anchor, dan area yang harus tetap terbaca. VI tidak menetapkan lintasan final, tetapi wajib menandai layout yang menghalangi kamera bergerak kontinu. Ritme pergantian shot 1,5–2,5 detik dapat dipakai sebagai guideline storyboard, bukan aturan pemotongan otomatis; Cinematic Intelligence menyesuaikannya dengan tujuan shot dan keterbacaan.
 
 Nilai micro-motion seperti ±4 px atau ±0,4° dengan siklus sekitar dua detik hanya titik awal eksperimen, bukan angka universal. Parallax mengikuti geometri, kedalaman, proyeksi, dan lintasan kamera; tidak ada rasio tetap untuk semua adegan.
 
@@ -109,6 +110,6 @@ Uji teks membuktikan kepatuhan prosedur, bukan kualitas render. Uji schema membu
 
 ## 8. Status dan bukti
 
-Spesifikasi modul ini telah ditulis. Implementasi VI dalam Skill induk, schema tervalidasi, fixtures, evaluator, integrasi, dan eksekusi belum dilakukan. Karena itu status implementasi tetap PLANNED dan pengujian NOT VERIFIED.
+Spesifikasi modul ini telah ditulis. Implementasi VI dalam Skill induk, schema tervalidasi, fixtures, evaluator, integrasi, code-synthesis runtime, dan eksekusi belum dilakukan. Blender Python dan Three.js/WebGL dapat dievaluasi sebagai kandidat implementasi, tetapi belum dipilih atau dibuktikan kompatibilitasnya. Karena itu status implementasi tetap PLANNED dan pengujian NOT VERIFIED.
 
 VI hanya dapat dinyatakan VERIFIED setelah kasus wajib lulus, kontrak dan integrasi diperiksa, hasil visual aktual diperiksa untuk klaim visual, dan seluruh bukti/versi dapat ditelusuri. Dokumen ini sendiri bukan bukti bahwa sistem visual telah berjalan.
