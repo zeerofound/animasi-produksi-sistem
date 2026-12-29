@@ -31,7 +31,20 @@ Dokumen ini menjelaskan komponen, tanggung jawab, dan hubungan antarmodul. Rinci
 
 Delapan subsistem adalah modul internal dari **satu Skill**, bukan delapan Skill terpisah. Dokumen, schema, test, fixture, dan engine adalah artefak pendukung.
 
-## 3. Alur kerja dan pemilik data
+## 3. Empat fase produksi terpadu
+
+Empat fase berikut adalah alur produksi dari ide hingga MP4. Fase bukan subsistem atau Skill baru; setiap fase memakai satu atau lebih dari delapan subsistem di atas.
+
+| Fase | Cakupan | Pemilik utama | Gerbang keluaran |
+|---|---|---|---|
+| 1. Hulu — Story Intelligence | Pemahaman ide, riset, FactLedger, StoryCanon, retensi, script, validasi cerita | Story Intelligence | Materi cerita terverifikasi dan siap disusun menjadi StoryPackage |
+| 2. Jantung — StoryPackage | Enam modul, referensi berversi, validasi ID, timebase 3600 frame, status handoff | Story Intelligence; Orchestration memvalidasi versi dan status | `ACCEPTED` untuk handoff; `HOLD`, `REJECT`, atau `STALE` menghentikan handoff |
+| 3. Hilir — Production Execution | Audio-first, word alignment, scene/asset synthesis, kamera, animasi, komposisi, animatic | Audio, Visual, Cinematic, Animation, Production, Orchestration | Artefak dan animatic tersedia untuk pemeriksaan |
+| 4. Gerbang akhir — QA & Final Assembly | Pemeriksaan, perbaikan terkontrol, regression, final render, FFmpeg assembly, verifikasi MP4 | Quality Assurance dan Production Intelligence | MP4 hanya dinyatakan lulus setelah pemeriksaan final dan bukti tersedia |
+
+Fase 1 dan 2 tidak menghasilkan render. Status `ACCEPTED` pada Fase 2 hanya menyatakan kesiapan handoff. Fase 3 menghasilkan artefak produksi/pratinjau; Fase 4 memverifikasi hasil akhir. Kegagalan QA mengembalikan pekerjaan ke pemilik subsistem terkait melalui Orchestration, bukan mengubah keputusan domain secara diam-diam.
+
+## 4. Alur kerja dan pemilik data
 
 `Input → StoryPackage → Visual/Cinematic/Animation/Audio Plans → Scene & Production Manifest → Orchestration → Engine Execution → Render → QA → Delivery`
 
@@ -49,7 +62,7 @@ Sumber data utama:
 
 Gunakan ID dan versi referensi; jangan membuat salinan yang menjadi sumber kebenaran tandingan.
 
-## 4. Kontrak antarmodul
+## 5. Kontrak antarmodul
 
 | Pengirim → penerima | Data/handoff | Batas keputusan |
 |---|---|---|
@@ -62,7 +75,7 @@ Gunakan ID dan versi referensi; jangan membuat salinan yang menjadi sumber keben
 
 Kontrak bersama yang perlu dibuat sebelum integrasi: StoryPackage, FactLedger, StoryCanon, SceneManifest, VisualPackage, CinematicManifest, AnimationManifest, AudioPackage, AssetRegistry, ProductionManifest, WorkflowState, TestResult, dan QAReport. Schema mesin belum tersedia.
 
-## 5. Kamera dan timebase
+## 6. Kamera dan timebase
 
 Kamera wajib terus bergerak; tidak boleh ada still/dead frame. Adegan tenang menggunakan micro-movement yang halus dan kontekstual. Cinematic Intelligence memiliki keputusan final. Visual Intelligence memasok ruang dan constraint agar gerak kamera dapat dilakukan. Nilai micro-motion harus diuji, bukan dianggap angka universal.
 
@@ -70,17 +83,19 @@ Target video: 60 detik = 3600 frame pada 60 FPS constant. VO, subtitle, kamera, 
 
 Format master: 1080×1920, 9:16, MP4 H.264, AAC-LC 48 kHz stereo, Rec.709, `FINAL_60FPS.mp4`. Ini target penerimaan, bukan bukti kemampuan renderer.
 
-## 6. Prinsip visual
+## 7. Prinsip visual
 
 Bahasa visual umum: karakter ilustrasi 2D/cutout yang terbaca di lingkungan 3D stylized. Detail desain setiap episode mengikuti cerita. Tidak ada bentuk karakter, pakaian, lokasi, properti, palet, atau lingkungan yang wajib dipakai ulang. Reuse hanya jika sesuai cerita, kontinuitas, lisensi, dan kebutuhan produksi.
 
-## 7. Pembuktian sistem
+## 8. Pembuktian sistem
 
 Pengujian dilakukan pada tiga tingkat:
 1. **Modul:** prosedur dan tanggung jawab setiap subsistem diuji.
 2. **Integrasi:** kontrak dan pertukaran data antarsubsistem diuji.
-3. **End-to-end:** satu input cerita melewati alur terpadu hingga keluaran produksi yang dapat diperiksa.
+3. **End-to-end:** satu input cerita melewati empat fase hingga keluaran produksi yang dapat diperiksa.
 
-Uji teks tidak membuktikan kualitas render. Uji schema tidak membuktikan integrasi. Render yang berhasil dibuat belum otomatis lulus QA.
+Lima audit minimum pada Modul 6 StoryPackage menilai kesiapan dan integritas handoff. Enam QA gates proyek menilai keseluruhan produksi dan delivery; keduanya berbeda cakupan dan tidak saling menggantikan. QA final harus mencakup pemeriksaan teknis file, audio-visual, kebijakan, lisensi, dan bukti sesuai kriteria proyek.
 
-Sistem baru dapat dinyatakan siap produksi jika Skill, engine, integrasi, hasil render, enam QA gates, lisensi, keamanan, biaya, dan bukti telah diperiksa. Status aktual dicatat di [Status Proyek](../STATUS-PROYEK.md).
+Uji teks tidak membuktikan kualitas render. Uji schema tidak membuktikan integrasi. Animatic yang lulus tidak membuktikan final render lulus QA.
+
+Sistem baru dapat dinyatakan siap produksi jika Skill, engine, integrasi, hasil render, enam QA gates proyek, lisensi, keamanan, biaya, dan bukti telah diperiksa. Status aktual dicatat di [Status Proyek](../STATUS-PROYEK.md).
