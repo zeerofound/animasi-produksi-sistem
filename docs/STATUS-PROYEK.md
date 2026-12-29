@@ -1,11 +1,11 @@
 # STATUS PROYEK
 
 **Proyek:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
-**Branch acuan:** \`main\`  
+**Branch acuan:** `main`  
 **Status keseluruhan:** FOUNDATION / SPECIFICATION  
 **Pembaruan:** 2026-12-29
 
-Dokumen ini adalah register kondisi repositori. Dokumen ini tidak mengulang spesifikasi teknis; lihat [Peta Sistem](arsitektur/PETA-SISTEM.md), [Story Intelligence](arsitektur/story-intelligence.md), dan [Visual Intelligence](arsitektur/visual-intelligence.md).
+Dokumen ini adalah register kondisi repositori. Dokumen ini tidak mengulang spesifikasi teknis; lihat [Peta Sistem](arsitektur/PETA-SISTEM.md), [Story Intelligence](arsitektur/story-intelligence.md), [StoryPackage](arsitektur/story-package.md), dan [Visual Intelligence](arsitektur/visual-intelligence.md).
 
 ## Arti status
 
@@ -27,8 +27,9 @@ Menulis dokumen bukan bukti bahwa sistem telah diimplementasikan. Menyimpan kode
 | Fondasi repositori dan direktori | IMPLEMENTED | Struktur dasar tersedia |
 | README, peta sistem, status proyek | IMPLEMENTED | Dokumen dasar tersedia |
 | Spesifikasi Story Intelligence | IMPLEMENTED sebagai dokumen | Belum menjadi modul Skill operasional |
+| Spesifikasi StoryPackage | IMPLEMENTED sebagai dokumen | Kontrak enam modul tersedia; belum divalidasi dengan schema mesin |
 | Spesifikasi Visual Intelligence | IMPLEMENTED sebagai dokumen | Belum menjadi modul Skill operasional |
-| Satu Custom Agent Skill terpadu | PLANNED | \`SKILL.md\` induk belum dibuat |
+| Satu Custom Agent Skill terpadu | PLANNED | `SKILL.md` induk belum dibuat |
 | Subsistem 03–08 | PLANNED | Belum diimplementasikan |
 | Kontrak/schema data tervalidasi | PLANNED | Belum dibuat dan diuji |
 | Test fixtures dan evaluator | PLANNED | Belum tersedia sebagai test suite yang dijalankan |
@@ -39,15 +40,15 @@ Menulis dokumen bukan bukti bahwa sistem telah diimplementasikan. Menyimpan kode
 
 ## Persyaratan utama
 
-**Video:** 60,000 detik; portrait 9:16; 1080×1920; 60 FPS constant/3600 frame; MP4 H.264; AAC-LC 48 kHz stereo; Rec.709; \`FINAL_60FPS.mp4\`.
+**Video:** 60,000 detik; portrait 9:16; 1080×1920; 60 FPS constant/3600 frame; MP4 H.264; AAC-LC 48 kHz stereo; Rec.709; `FINAL_60FPS.mp4`.
 
 **Visual:** karakter 2D/cutout dalam lingkungan 3D stylized sebagai bahasa visual umum. Cerita menentukan desain setiap episode; tidak ada karakter, pakaian, properti, lokasi, atau lingkungan yang wajib diulang.
 
 **Kamera:** tidak boleh berhenti sepenuhnya atau menghasilkan still/dead frame. Adegan tenang tetap memiliki micro-movement. Cinematic Intelligence memiliki keputusan kamera final.
 
-**Cerita:** enam kategori eksplorasi, riset, Fact Ledger, struktur narasi 60 detik, retensi, script, dan Story Canon dirinci dalam [Story Intelligence](arsitektur/story-intelligence.md).
+**Cerita:** sembilan kapabilitas Story Intelligence, FactLedger, Story Canon, dan kontrak enam modul StoryPackage dirinci dalam [Story Intelligence](arsitektur/story-intelligence.md) dan [StoryPackage](arsitektur/story-package.md).
 
-**QA:** enam gerbang proyek adalah Storytelling Intelligence; Script & Prosody; Audio; Visual & Layout; Master & Rendering; Policy & Publishing.
+**QA:** lima audit dalam StoryPackage memeriksa kesiapan dan integritas handoff. Enam QA gates proyek pada Peta Sistem/Status Proyek mencakup pemeriksaan tingkat produksi yang lebih luas; keduanya berbeda cakupan dan tidak saling menggantikan.
 
 ## Aturan pembaruan
 
