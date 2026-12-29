@@ -3,7 +3,7 @@
 **Sistem:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
 **Status:** Rancangan arsitektur; integrasi belum diverifikasi.
 
-Dokumen ini menjelaskan komponen, tanggung jawab, dan hubungan antarmodul. Rincian cerita ada di [Story Intelligence](story-intelligence.md), rincian visual di [Visual Intelligence](visual-intelligence.md), dan status nyata di [Status Proyek](../STATUS-PROYEK.md).
+Dokumen ini menjelaskan komponen, tanggung jawab, dan hubungan antarmodul. Rincian cerita ada di [Story Intelligence](story-intelligence.md), kontrak handoff di [StoryPackage](story-package.md), rincian visual di [Visual Intelligence](visual-intelligence.md), dan status nyata di [Status Proyek](../STATUS-PROYEK.md).
 
 ## 1. Empat lapisan
 
@@ -20,8 +20,8 @@ Dokumen ini menjelaskan komponen, tanggung jawab, dan hubungan antarmodul. Rinci
 
 | ID | Subsistem | Tanggung jawab | Keluaran utama |
 |---|---|---|---|
-| 01 | Story Intelligence | Riset, fakta, ide, narasi, script, Story Canon | Story Package, Fact Ledger, Script, Story Canon |
-| 02 | Visual Intelligence | Karakter, rig, lingkungan, prop, ruang, cahaya, aset, kontinuitas | Visual Package |
+| 01 | Story Intelligence | Riset, fakta, ide, narasi, script, Story Canon | StoryPackage, FactLedger, StoryCanon |
+| 02 | Visual Intelligence | Karakter, rig, lingkungan, prop, ruang, cahaya, aset, kontinuitas | VisualPackage |
 | 03 | Cinematic Intelligence | Shot, framing, kamera, lintasan, gerak, transisi | Cinematic/Camera Plan |
 | 04 | Animation Intelligence | Pose, blocking, rig use, timing, gerak karakter/objek | Animation Manifest |
 | 05 | Audio Intelligence | Voice, prosodi, TTS, SFX, ambience, musik, alignment, mix | Audio Package/Timeline |
@@ -33,17 +33,19 @@ Delapan subsistem adalah modul internal dari **satu Skill**, bukan delapan Skill
 
 ## 3. Alur kerja dan pemilik data
 
-\`Input → Story Package → Visual/Cinematic/Animation/Audio Plans → Scene & Production Manifest → Orchestration → Engine Execution → Render → QA → Delivery\`
+`Input → StoryPackage → Visual/Cinematic/Animation/Audio Plans → Scene & Production Manifest → Orchestration → Engine Execution → Render → QA → Delivery`
 
 Alur dapat berulang ketika QA menemukan masalah. Revisi harus kembali ke subsistem pemilik keputusan; orkestrasi mencatat perubahan dan mengatur pengujian ulang.
 
 Sumber data utama:
-- Story Canon: fakta, tokoh, peristiwa, lokasi, timeline, dan kontinuitas cerita.
-- Scene Manifest: pembagian adegan dan waktu produksi.
-- Asset Registry: identitas, versi, lokasi, lisensi, dan dependensi aset.
-- Production Manifest: konfigurasi pekerjaan produksi.
-- QA Report/Evidence Index: hasil pemeriksaan dan bukti.
-- Status Proyek: status implementasi tingkat repositori.
+- **FactLedger:** satu-satunya pemilik klaim, sumber, bukti, confidence, dan status verifikasi fakta.
+- **StoryCanon:** pemilik kontinuitas naratif—tokoh, peristiwa, lokasi, timeline, dan keputusan cerita; Fact Canon hanya merujuk `claim_id` FactLedger.
+- **StoryPackage:** paket handoff berversi yang merujuk ID/versi FactLedger dan StoryCanon; bukan sumber tandingan untuk bukti atau canon.
+- **Scene Manifest:** pembagian adegan dan waktu produksi.
+- **Asset Registry:** identitas, versi, lokasi, lisensi, dan dependensi aset.
+- **Production Manifest:** konfigurasi pekerjaan produksi.
+- **QA Report/Evidence Index:** hasil pemeriksaan dan bukti.
+- **Status Proyek:** status implementasi tingkat repositori.
 
 Gunakan ID dan versi referensi; jangan membuat salinan yang menjadi sumber kebenaran tandingan.
 
@@ -51,7 +53,7 @@ Gunakan ID dan versi referensi; jangan membuat salinan yang menjadi sumber keben
 
 | Pengirim → penerima | Data/handoff | Batas keputusan |
 |---|---|---|
-| Story → Visual | Fakta, Story Canon, beat, aksi, sebab-akibat, visual anchor | Visual menerjemahkan, tidak mengubah cerita |
+| Story → Visual | StoryPackage, FactLedger/StoryCanon refs, beat, aksi, sebab-akibat | Visual menerjemahkan, tidak mengubah cerita |
 | Visual → Cinematic | Geometri, posisi, depth, sightline, occlusion, camera-space constraints | Cinematic menentukan shot dan kamera final |
 | Cinematic → Animation/Production | Camera Plan, timing, framing, transisi | Penerima menjaga kesesuaian gerak dan timeline |
 | Animation/Audio → Production | Animation Manifest, Audio Package/Timeline | Production menyelaraskan timeline |
@@ -66,7 +68,7 @@ Kamera wajib terus bergerak; tidak boleh ada still/dead frame. Adegan tenang men
 
 Target video: 60 detik = 3600 frame pada 60 FPS constant. VO, subtitle, kamera, animasi, transisi, SFX, ambience, dan musik harus memakai satu timebase yang dikelola Production Intelligence.
 
-Format master: 1080×1920, 9:16, MP4 H.264, AAC-LC 48 kHz stereo, Rec.709, \`FINAL_60FPS.mp4\`. Ini target penerimaan, bukan bukti kemampuan renderer.
+Format master: 1080×1920, 9:16, MP4 H.264, AAC-LC 48 kHz stereo, Rec.709, `FINAL_60FPS.mp4`. Ini target penerimaan, bukan bukti kemampuan renderer.
 
 ## 6. Prinsip visual
 
