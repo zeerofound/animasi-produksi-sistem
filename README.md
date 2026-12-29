@@ -37,7 +37,7 @@ Lihat [Peta Sistem](docs/arsitektur/PETA-SISTEM.md) untuk pembagian tanggung jaw
 - 60,000 detik; portrait 9:16.
 - 1080 × 1920; 60 FPS constant; 3600 frame.
 - MP4 H.264; AAC-LC 48 kHz stereo; Rec.709.
-- Nama file: \`FINAL_60FPS.mp4\`.
+- Nama file: `FINAL_60FPS.mp4`.
 
 Ini adalah target penerimaan, bukan klaim bahwa renderer telah tersedia atau telah lulus pengujian.
 
@@ -48,18 +48,19 @@ Ini adalah target penerimaan, bukan klaim bahwa renderer telah tersedia atau tel
 | [Status Proyek](docs/STATUS-PROYEK.md) | Kondisi nyata, status, blocker, dan bukti |
 | [Peta Sistem](docs/arsitektur/PETA-SISTEM.md) | Arsitektur, delapan subsistem, dan alur integrasi |
 | [Story Intelligence](docs/arsitektur/story-intelligence.md) | Riset, pemilihan ide, narasi, script, dan Story Canon |
+| [StoryPackage](docs/arsitektur/story-package.md) | Kontrak enam modul dan handoff produksi |
 | [Visual Intelligence](docs/arsitektur/visual-intelligence.md) | Penerjemahan cerita menjadi spesifikasi visual |
 
 Setiap dokumen memiliki satu fungsi utama. Detail tidak perlu disalin ke semua dokumen; gunakan tautan ke sumber yang berwenang.
 
 ## Struktur repositori
 
-- \`skills/\`: satu Skill induk dan materi pendukungnya.
-- \`docs/\`: arsitektur, spesifikasi subsistem, keputusan, dan status.
-- \`tests/\`: fixtures, kasus uji, evaluator, dan hasil.
-- \`engine/\`: perangkat lunak eksekusi.
-- \`evidence/\`: bukti pengujian dan verifikasi.
-- \`.github/\`: otomasi repositori bila diperlukan.
+- `skills/`: satu Skill induk dan materi pendukungnya.
+- `docs/`: arsitektur, spesifikasi subsistem, keputusan, dan status.
+- `tests/`: fixtures, kasus uji, evaluator, dan hasil.
+- `engine/`: perangkat lunak eksekusi.
+- `evidence/`: bukti pengujian dan verifikasi.
+- `.github/`: otomasi repositori bila diperlukan.
 
 ## Cara kerja
 
