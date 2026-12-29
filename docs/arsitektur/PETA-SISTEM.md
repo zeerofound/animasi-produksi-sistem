@@ -1,163 +1,84 @@
 # PETA SISTEM
 
-**Nama sistem:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
-**Status:** Peta arsitektur awal; belum menjadi implementasi teknis.
+**Sistem:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
+**Status:** Rancangan arsitektur; integrasi belum diverifikasi.
 
-## 1. Model empat lapisan
+Dokumen ini menjelaskan komponen, tanggung jawab, dan hubungan antarmodul. Rincian cerita ada di [Story Intelligence](story-intelligence.md), rincian visual di [Visual Intelligence](visual-intelligence.md), dan status nyata di [Status Proyek](../STATUS-PROYEK.md).
 
-### Intelligence Layer
-Memahami masukan dan membentuk keputusan produksi: riset, ide, fakta, cerita, storyboard, kebutuhan visual, arahan sinematik, spesifikasi animasi/audio, dan evaluasi.
+## 1. Empat lapisan
 
-### Orchestration Layer
-Mengatur workflow lintas subsistem: urutan tahap, dependensi, kontrak data, status job, validasi, retry terbatas, logging, penanganan kegagalan, dan pelacakan versi.
+| Lapisan | Fungsi |
+|---|---|
+| Intelligence | Memahami cerita dan menghasilkan keputusan/spesifikasi produksi |
+| Orchestration | Mengatur urutan, dependensi, pertukaran data, status, retry, dan log |
+| Execution | Menjalankan kode, aset, TTS/audio, animasi, komposisi, render, dan pemeriksaan |
+| Storage & Delivery | Menyimpan Skill, source, schema, aset, metadata, bukti, dan hasil |
 
-### Execution Layer
-Menjalankan pekerjaan nyata: sintesis kode, pembuatan aset, TTS, pemrosesan audio, alignment, animasi, komposisi, rendering, pemeriksaan file, dan automated tests.
+**Pemisahan wajib:** satu Custom Agent Skill berisi pengetahuan dan prosedur. Production Engine menjalankan pekerjaan. Orchestration mengoordinasikan keduanya. Skill saja tidak otomatis merender video.
 
-### Storage & Delivery Layer
-Menyimpan Skill, source, konfigurasi, schema, metadata, aset, lisensi, manifest, logs, bukti QA, dan output final.
+## 2. Satu Skill, delapan subsistem
 
-**Pemisahan wajib:** Custom Agent Skill menyediakan pengetahuan/prosedur; Production Engine melakukan eksekusi; Orchestration mengoordinasikan keduanya. Skill tanpa engine tidak otomatis menghasilkan render. Engine tanpa orchestration bukan pipeline terintegrasi.
-
-## 2. Delapan subsistem dalam satu Skill
-
-| ID | Subsistem | Tanggung jawab utama | Keluaran kontraktual |
+| ID | Subsistem | Tanggung jawab | Keluaran utama |
 |---|---|---|---|
-| 01 | Story Intelligence | Memahami input, riset, Fact Ledger, seleksi ide, arsitektur cerita, retensi, script, validasi, Story Canon | Story Package, Fact Ledger, Script, Story Canon |
-| 02 | Visual Intelligence | Menerjemahkan cerita menjadi desain karakter, rig, lingkungan, prop, ruang, cahaya, aset, kontinuitas, kompleksitas | Visual Package, Character/Environment/Prop Manifest, Asset Requirements |
-| 03 | Cinematic Intelligence | Shot design, framing, kamera, lintasan, timing, gerak, transisi, kontinuitas sinematik | Cinematic/Camera Manifest |
-| 04 | Animation Intelligence | Rig usage, blocking, pose, ekspresi, timing, gerak karakter/objek, interaksi, lip sync | Animation Manifest |
-| 05 | Audio Intelligence | AI Voice, prosodi, TTS, pemrosesan audio, SFX, ambience, musik, alignment, mix | Audio Package, Voice/Audio Timeline |
-| 06 | Production Intelligence | Storyboard/Scene Manifest, timeline, sinkronisasi frame, komposisi, render specification, delivery package | Production Manifest, Render Specification |
-| 07 | Orchestration Intelligence | Workflow, dependency graph, data handoff, job state, retries, logs, failure routing, versioning | Workflow State, Execution Plan, Run Log |
-| 08 | Quality Assurance | Validasi enam gerbang, pengujian, inspeksi, repair loop, regression, kelulusan | QA Report, Evidence Index, Release Readiness |
+| 01 | Story Intelligence | Riset, fakta, ide, narasi, script, Story Canon | Story Package, Fact Ledger, Script, Story Canon |
+| 02 | Visual Intelligence | Karakter, rig, lingkungan, prop, ruang, cahaya, aset, kontinuitas | Visual Package |
+| 03 | Cinematic Intelligence | Shot, framing, kamera, lintasan, gerak, transisi | Cinematic/Camera Plan |
+| 04 | Animation Intelligence | Pose, blocking, rig use, timing, gerak karakter/objek | Animation Manifest |
+| 05 | Audio Intelligence | Voice, prosodi, TTS, SFX, ambience, musik, alignment, mix | Audio Package/Timeline |
+| 06 | Production Intelligence | Scene Manifest, timeline, sinkronisasi, render/delivery specification | Production Manifest |
+| 07 | Orchestration Intelligence | Workflow, handoff, job state, retry, log, versioning | Execution Plan/Run Log |
+| 08 | Quality Assurance | Pengujian, inspeksi, enam QA gates, repair dan regression | QA Report/Evidence Index |
 
-Setiap subsistem harus memiliki: tujuan, trigger, prasyarat, input schema, prosedur, output schema, aturan kegagalan, handoff, batas kewenangan, test cases, acceptance criteria, dan contoh valid/invalid.
+Delapan subsistem adalah modul internal dari **satu Skill**, bukan delapan Skill terpisah. Dokumen, schema, test, fixture, dan engine adalah artefak pendukung.
 
-## 3. Kontrak antar subsistem
+## 3. Alur kerja dan pemilik data
 
-Alur logis utama:
+\`Input → Story Package → Visual/Cinematic/Animation/Audio Plans → Scene & Production Manifest → Orchestration → Engine Execution → Render → QA → Delivery\`
 
-`Input → Story Package → Visual Package + Cinematic Plan + Animation Plan + Audio Package → Scene/Production Manifest → Orchestration → Code/Engine Execution → Render → QA → Delivery`
+Alur dapat berulang ketika QA menemukan masalah. Revisi harus kembali ke subsistem pemilik keputusan; orkestrasi mencatat perubahan dan mengatur pengujian ulang.
 
-Alur ini bukan berarti semua subsistem berjalan linear satu kali. Orchestration dapat meminta revisi pada subsistem pemilik keputusan, tetapi perubahan harus terlacak dan tervalidasi.
+Sumber data utama:
+- Story Canon: fakta, tokoh, peristiwa, lokasi, timeline, dan kontinuitas cerita.
+- Scene Manifest: pembagian adegan dan waktu produksi.
+- Asset Registry: identitas, versi, lokasi, lisensi, dan dependensi aset.
+- Production Manifest: konfigurasi pekerjaan produksi.
+- QA Report/Evidence Index: hasil pemeriksaan dan bukti.
+- Status Proyek: status implementasi tingkat repositori.
 
-### Sumber kebenaran
+Gunakan ID dan versi referensi; jangan membuat salinan yang menjadi sumber kebenaran tandingan.
 
-- Story Canon menjadi sumber kebenaran untuk fakta cerita, tokoh, peristiwa, lokasi, timeline, dan kontinuitas naratif.
-- Scene Manifest menjadi sumber kebenaran untuk pembagian adegan dan timeline produksi.
-- Asset Registry menjadi sumber kebenaran status, versi, lokasi, lisensi, dan dependensi aset.
-- Production Manifest menjadi sumber kebenaran konfigurasi satu pekerjaan produksi.
-- QA Report dan Evidence Index menjadi sumber kebenaran status pemeriksaan dan bukti.
-- Status Proyek menjadi register status implementasi tingkat repositori.
+## 4. Kontrak antarmodul
 
-Data tidak boleh disalin menjadi sumber kebenaran paralel. Referensi ke ID/versi sumber harus dipertahankan.
+| Pengirim → penerima | Data/handoff | Batas keputusan |
+|---|---|---|
+| Story → Visual | Fakta, Story Canon, beat, aksi, sebab-akibat, visual anchor | Visual menerjemahkan, tidak mengubah cerita |
+| Visual → Cinematic | Geometri, posisi, depth, sightline, occlusion, camera-space constraints | Cinematic menentukan shot dan kamera final |
+| Cinematic → Animation/Production | Camera Plan, timing, framing, transisi | Penerima menjaga kesesuaian gerak dan timeline |
+| Animation/Audio → Production | Animation Manifest, Audio Package/Timeline | Production menyelaraskan timeline |
+| Semua subsistem → Orchestration | Paket berversi, status, blocker, dependensi | Orchestration mengatur proses, tidak mengubah keputusan domain |
+| Semua keluaran → QA | Kriteria, hasil, versi, referensi sumber | QA menilai bukti aktual, bukan asumsi |
 
-## 4. Kontrak inti yang harus dirancang
+Kontrak bersama yang perlu dibuat sebelum integrasi: StoryPackage, FactLedger, StoryCanon, SceneManifest, VisualPackage, CinematicManifest, AnimationManifest, AudioPackage, AssetRegistry, ProductionManifest, WorkflowState, TestResult, dan QAReport. Schema mesin belum tersedia.
 
-Schema berikut masih PLANNED dan perlu ditetapkan sebelum implementasi subsistem yang saling bergantung:
+## 5. Kamera dan timebase
 
-1. `StoryPackage` dan `FactLedger`
-2. `StoryCanon` dan `CanonChangeRecord`
-3. `SceneManifest`
-4. `VisualPackage`, `CharacterManifest`, `EnvironmentManifest`, `PropManifest`
-5. `CinematicManifest` dan `CameraPath`
-6. `AnimationManifest`
-7. `AudioPackage` dan `AudioTimeline`
-8. `AssetRegistry`
-9. `ProductionManifest` dan `RenderSpecification`
-10. `WorkflowState`, `ExecutionLog`
-11. `TestCase`, `TestResult`, `QAReport`, `EvidenceRecord`
+Kamera wajib terus bergerak; tidak boleh ada still/dead frame. Adegan tenang menggunakan micro-movement yang halus dan kontekstual. Cinematic Intelligence memiliki keputusan final. Visual Intelligence memasok ruang dan constraint agar gerak kamera dapat dilakukan. Nilai micro-motion harus diuji, bukan dianggap angka universal.
 
-Setiap schema perlu versi, field wajib/opsional, tipe data, satuan, aturan waktu/frame, referential integrity, nilai enumerasi, dan validasi.
+Target video: 60 detik = 3600 frame pada 60 FPS constant. VO, subtitle, kamera, animasi, transisi, SFX, ambience, dan musik harus memakai satu timebase yang dikelola Production Intelligence.
 
-## 5. Aturan timeline dan render
+Format master: 1080×1920, 9:16, MP4 H.264, AAC-LC 48 kHz stereo, Rec.709, \`FINAL_60FPS.mp4\`. Ini target penerimaan, bukan bukti kemampuan renderer.
 
-Semua subsistem produksi harus memakai satu timebase. Target 60 FPS berarti satu frame berdurasi 1/60 detik dan durasi 60 detik berarti 3600 frame. VO, subtitle, kamera, animasi, transisi, SFX, ambience, dan musik harus sinkron terhadap timeline tersebut.
+## 6. Prinsip visual
 
-Target master:
-- 60,000 detik;
-- portrait 9:16, 1080×1920;
-- 60 FPS constant, 3600 frame;
-- MP4 H.264;
-- AAC-LC 48 kHz stereo;
-- Rec.709;
-- nama file `FINAL_60FPS.mp4`.
+Bahasa visual umum: karakter ilustrasi 2D/cutout yang terbaca di lingkungan 3D stylized. Detail desain setiap episode mengikuti cerita. Tidak ada bentuk karakter, pakaian, lokasi, properti, palet, atau lingkungan yang wajib dipakai ulang. Reuse hanya jika sesuai cerita, kontinuitas, lisensi, dan kebutuhan produksi.
 
-Target loudness audio awal: -14 sampai -13 LUFS integrated, maksimum -1 dBTP; wajib diuji terhadap hasil master dan kebutuhan platform. Bitrate video 12–16 Mbps adalah sasaran awal yang perlu dievaluasi, bukan syarat universal yang mengalahkan kualitas atau batas teknis.
+## 7. Pembuktian sistem
 
-## 6. Sistem kamera yang wajib
+Pengujian dilakukan pada tiga tingkat:
+1. **Modul:** prosedur dan tanggung jawab setiap subsistem diuji.
+2. **Integrasi:** kontrak dan pertukaran data antarsubsistem diuji.
+3. **End-to-end:** satu input cerita melewati alur terpadu hingga keluaran produksi yang dapat diperiksa.
 
-Kamera adalah bagian aktif storytelling. **Tidak boleh ada still/dead frame; kamera tidak boleh benar-benar berhenti.** Ketika framing tampak relatif tenang, gunakan micro-movement berkelanjutan yang halus dan sesuai konteks. Nilai awal seperti sekitar ±4 px atau ±0,4° dengan siklus sekitar dua detik adalah hipotesis awal untuk pengujian, bukan konstanta global.
+Uji teks tidak membuktikan kualitas render. Uji schema tidak membuktikan integrasi. Render yang berhasil dibuat belum otomatis lulus QA.
 
-Cinematic Intelligence harus menetapkan per shot:
-- tujuan dramaturgis;
-- jenis shot, framing, sudut/FOV atau focal length;
-- posisi dan orientasi kamera;
-- lintasan, arah, kecepatan, easing, timing;
-- hubungan dengan blocking dan geometri;
-- transisi serta kontinuitas antarscene;
-- batas gerak untuk menjaga keterbacaan.
-
-Teknik yang dapat dipilih bila relevan: dolly, crane, tracking, orbit, pan, tilt, FPV dive, crash zoom, dolly zoom, Dutch angle, push-in, pull-out, rack focus. Teknik bukan efek wajib. Micro-handheld dan parallax harus kontekstual; foreground umumnya bergerak relatif lebih cepat daripada bidang yang lebih jauh karena proyeksi dan kedalaman, bukan karena angka tetap.
-
-Visual Intelligence memasok ruang, posisi, garis pandang, depth, occlusion, dan batas spasial. Cinematic Intelligence memiliki kewenangan atas keputusan kamera final.
-
-## 7. Prinsip visual adaptif
-
-Bahasa visual dasar: karakter ilustrasi 2D/cutout yang ekspresif dan terbaca, dipadukan dengan lingkungan 3D stylized yang memiliki perspektif dan kedalaman.
-
-Setiap cerita menentukan desain karakter, proporsi, pakaian, aksesori, ekspresi, properti, lokasi, arsitektur, palet, pencahayaan, komposisi, serta atmosfernya. Tidak ada aset atau lingkungan yang wajib dipakai ulang. Penggunaan ulang hanya jika sesuai cerita, kontinuitas, dan lisensi.
-
-## 8. Storytelling, fakta, dan struktur narasi
-
-Audiens utama Indonesia, sekunder global. Kategori cerita yang menjadi ruang eksplorasi: Audacious Con & Heist (tanpa panduan operasional kriminal), Absurd History & Butterfly Effect, Legal Loopholes & Malicious Compliance, Unbelievable Survival & Split-Second Luck, Dark Irony & Darwinian Karma, Corporate Blunders & Billion-Dollar Mistakes.
-
-Riset harus menghasilkan Fact Ledger dengan claim ID, klaim, sumber, jenis sumber, bukti, confidence, status verifikasi, dan catatan. Kategori klaim: VERIFIED FACT, REPORTED CLAIM, INTERPRETATION, DRAMATIZATION, UNKNOWN.
-
-Struktur narasi acuan:
-- 00:00–00:03.5 Hook
-- 00:03.5–00:14 Context
-- 00:14–00:28 Escalation
-- 00:28–00:40 Micro-twist
-- 00:40–00:54 Climax/Reversal
-- 00:54–01:00 Loop Bridge
-
-135–155 kata hanya pedoman awal; durasi VO aktual, jeda, prosodi, dan intelligibility menjadi dasar sinkronisasi final. Enam audit narasi: Hook Strength, Clarity, Curiosity & Suspense, Twist Integrity, Emotional Impact, Ending & Replay Value.
-
-## 9. QA gates
-
-Enam gerbang wajib:
-1. Storytelling Intelligence
-2. Script & Prosody
-3. Audio
-4. Visual & Layout
-5. Master & Rendering
-6. Policy & Publishing
-
-Setiap gerbang memiliki PASS, FAIL, atau NOT VERIFIED, kriteria eksplisit, hasil aktual, bukti, dan catatan. NOT VERIFIED tidak boleh diperlakukan sebagai PASS. Perbaikan harus memiliki root cause, perubahan terkendali, regression test, dan jejak versi. Kegagalan kritis tidak boleh dilewati.
-
-## 10. Feasibility dan teknologi
-
-Teknologi kandidat belum final. Three.js, Remotion, FFmpeg, TTS provider, forced alignment/WhisperX, cloud runtime, dan GitHub Actions harus melalui evaluasi serta PoC. Jangan mengasumsikan kombinasi teknologi kompatibel atau perangkat Android mampu menjalankan render berat. GitHub Actions untuk pemeriksaan/CI ringan bila cocok, bukan otomatis renderer utama. Uji biaya, quota, durasi job, storage, billing, lisensi, dan batas runtime sebelum mengadopsi layanan.
-
-Prioritas free-first. Tidak ada tindakan berbayar, izin eksternal, atau publikasi tanpa persetujuan eksplisit.
-
-## 11. Roadmap implementasi
-
-0. Feasibility & Blueprint
-1. GitHub Foundation
-2. Custom Agent Skill
-3. Storytelling Engine
-4. Voice Engine
-5. Animation Engine
-6. Composition & Rendering
-7. QA
-8. Production Automation
-9. Continuous Improvement
-
-Setiap fase memerlukan tujuan, prasyarat, langkah konkret, file, dependensi, expected result, test, acceptance criteria, risiko, recovery, evidence, dan exit status.
-
-## 12. Kriteria sistem siap produksi
-
-Sistem tidak dinyatakan siap produksi sampai Skill telah dijalankan dan lulus pengujian lintas subsistem; engine benar-benar menjalankan pekerjaan; hasil render memenuhi spesifikasi; enam QA gates memiliki bukti PASS; dependensi, lisensi, keamanan, biaya, dan recovery telah diperiksa; serta seluruh status dan versi dapat ditelusuri.
+Sistem baru dapat dinyatakan siap produksi jika Skill, engine, integrasi, hasil render, enam QA gates, lisensi, keamanan, biaya, dan bukti telah diperiksa. Status aktual dicatat di [Status Proyek](../STATUS-PROYEK.md).
