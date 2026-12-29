@@ -1,356 +1,557 @@
-# Subsystem 02 — Visual Intelligence
+# SUBSISTEM 02 — VISUAL INTELLIGENCE
 
-**Produk:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
-**Status dokumen:** Spesifikasi desain awal  
-**Status implementasi:** BELUM DIIMPLEMENTASIKAN  
-**Status pengujian:** BELUM DIUJI  
+**Skill induk:** PROCEDURAL CODE-SYNTHESIS 2.5D ANIMATION PRODUCTION AGENT  
+**Jenis artefak:** Spesifikasi operasional subsistem dalam satu Custom Agent Skill terpadu  
+**Versi dokumen:** 2.0.0  
+**Status spesifikasi:** DIREVISI — MENUNGGU IMPLEMENTASI DAN PENGUJIAN  
+**Status implementasi:** PLANNED  
+**Status eksekusi:** NOT VERIFIED  
 **Bahasa:** Indonesia
 
----
-
-## 1. Tujuan dan prinsip pengendali
-
-Visual Intelligence (VI) menerjemahkan Story Package dan Story Canon dari Story Intelligence menjadi rancangan visual yang dapat dipakai oleh subsistem sinematik, animasi, orkestrasi produksi, sintesis kode, dan QA.
-
-Prinsip pengendali yang tidak boleh dilanggar:
-
-> **CERITA MENENTUKAN SELURUH ISI DESAIN. REFERENSI VISUAL MENENTUKAN BAHASA VISUAL, BUKAN TEMPLATE.**
-
-Cerita menentukan siapa karakter, peran dan penampilannya; lokasi, periode, lingkungan, properti, suasana, warna, pencahayaan, serta kebutuhan visual setiap adegan. Referensi pengguna hanya menjadi acuan cara karakter 2D dan lingkungan 3D dipadukan serta karakteristik visual umum yang terlihat pada referensi.
-
-VI tidak boleh menyalin karakter, pakaian, lokasi, objek, tata letak, atau adegan pada gambar referensi kecuali cerita baru memang membutuhkan unsur tersebut. VI juga tidak boleh memaksakan satu karakter, satu lingkungan, satu palet warna, atau satu komposisi untuk semua cerita.
-
-Jika kebutuhan cerita bertentangan dengan detail dekoratif pada referensi, kebutuhan cerita menjadi prioritas. Identitas bahasa visual dasar tetap dipertahankan sejauh tidak merusak akurasi cerita, keterbacaan, atau kelayakan teknis.
-
-## 2. Analisis gambar referensi pengguna
-
-Gambar yang diberikan pengguna merupakan kolase beberapa cuplikan adegan. Pengamatan berikut dibatasi pada hal yang benar-benar tampak pada gambar:
-
-### 2.1 Karakter
-
-- Karakter ditampilkan sebagai ilustrasi 2D atau cutout datar yang kontras terhadap lingkungan 3D.
-- Kepala relatif besar, dengan bentuk sederhana dan outline gelap yang jelas.
-- Wajah menggunakan elemen minimal: mata, alis, dan mulut sederhana; ekspresi tetap terbaca.
-- Badan dan pakaian menggunakan bidang bentuk serta warna yang sederhana.
-- Lengan dan kaki tampak ramping dan disederhanakan, dengan garis luar yang tegas.
-- Beberapa karakter memiliki rambut, topi, pakaian, bentuk wajah, dan ekspresi yang berbeda. Artinya, referensi memperlihatkan variasi desain karakter, bukan satu model karakter wajib.
-- Karakter berdiri atau ditempatkan di dalam adegan, bukan diperlakukan sebagai gambar terpisah yang tidak berhubungan dengan ruang.
-
-### 2.2 Lingkungan
-
-- Lingkungan tampak sebagai ruang 3D bergaya stylized, dengan perspektif, geometri, objek, dan kedalaman.
-- Cuplikan memperlihatkan konteks tempat yang berbeda, antara lain area hiburan terbuka, suasana luar ruang pada malam hari, dan area kios atau ruang beratap.
-- Lingkungan memiliki warna yang relatif kuat dan bentuk yang mudah dibaca.
-- Pencahayaan dan suasana dapat berubah, termasuk kondisi siang dan malam.
-- Kamera memperlihatkan variasi sudut pandang dan jarak karakter terhadap lingkungan.
-
-### 2.3 Hubungan karakter dengan lingkungan
-
-- Kontras antara karakter ilustratif 2D dan lingkungan 3D merupakan ciri utama referensi.
-- Karakter ditempatkan dalam komposisi yang membuatnya tampak menjadi bagian dari adegan.
-- Skala, posisi, perspektif kamera, kedalaman, pencahayaan, serta hubungan dengan objek sekitar perlu dirancang agar karakter tidak terasa sekadar ditempel di atas latar.
-- Gambar referensi tidak cukup untuk memastikan teknik implementasi aslinya, jenis rig, renderer, atau metode pencahayaan. Hal-hal tersebut harus diputuskan melalui prototipe teknis, bukan diasumsikan dari gambar.
-
-### 2.4 Batas penggunaan referensi
-
-Referensi ini **bukan** instruksi untuk selalu membuat taman hiburan, kios, karakter berkepala bundar, topi merah, pakaian tertentu, atau susunan adegan seperti kolase. Unsur-unsur tersebut hanya contoh konten dalam gambar.
-
-Yang dijadikan acuan adalah pendekatan visual umum: **karakter ilustrasi 2D/cutout yang sederhana dan ekspresif, berada di dalam lingkungan 3D stylized yang memiliki perspektif serta kedalaman.**
-
-## 3. Masukan dan keluaran
-
-### 3.1 Masukan wajib
-
-VI menerima sekurang-kurangnya:
-
-- Story Package yang telah disetujui.
-- Story Canon dan perubahan canon yang tercatat.
-- Scene Manifest atau rancangan adegan yang relevan.
-- Kebutuhan format keluaran dan batas teknis produksi.
-- Profil kemampuan runtime/perangkat jika sudah tersedia.
-- Asset Registry dan lisensi aset yang sudah diketahui.
-
-Jika data cerita, periode, lokasi, atau identitas visual belum cukup, VI harus menandai ketidakpastian dan meminta klarifikasi melalui alur orkestrasi. VI tidak boleh mengarang fakta sejarah untuk melengkapi desain.
-
-### 3.2 Keluaran utama: Visual Package
-
-Visual Package adalah kontrak data bagi subsistem lanjutan. Isinya:
-
-1. Visual Brief: bahasa visual dan tujuan visual cerita.
-2. Character Manifest: identitas, tampilan, ekspresi, kostum, dan variasi karakter.
-3. Character Rig Manifest: bagian karakter, hierarki, pivot, dan kemampuan gerak.
-4. Environment Manifest: lokasi, ruang, geometri, material, atmosfer, dan objek lingkungan.
-5. Prop Manifest: objek yang diperlukan beserta fungsi naratifnya.
-6. Spatial Layout: posisi, skala, orientasi, dan hubungan kedalaman.
-7. Lighting Manifest: sumber cahaya, arah, intensitas, warna, serta kebutuhan bayangan.
-8. Asset Requirements: daftar aset yang harus dibuat, dicari, atau diprosedurkan.
-9. Asset Registry References: ID dan lokasi aset yang benar-benar tersedia.
-10. Visual Continuity Rules: aturan kesinambungan karakter dan lingkungan.
-11. Complexity Profile: batas dan pilihan kualitas visual untuk runtime sasaran.
-12. Validation Report: hasil pemeriksaan, ketidakpastian, kegagalan, dan status.
-
-Setiap keluaran harus memiliki identitas versi dan hubungan ke Story Canon/adegan sumbernya. Perubahan yang memengaruhi desain harus dapat ditelusuri.
-
-## 4. Kemampuan internal
-
-### VI-01 — Visual Requirement Analysis
-
-Mengubah kebutuhan naratif menjadi daftar kebutuhan visual per adegan. Mengidentifikasi karakter, lokasi, objek, aksi yang harus terbaca, perubahan suasana, serta elemen yang tidak boleh ditampilkan karena tidak didukung cerita.
-
-### VI-02 — Character Design Intelligence
-
-Merancang karakter berdasarkan peran dan konteks cerita. Menentukan siluet, proporsi, wajah, ekspresi, rambut, pakaian, aksesori, warna, dan bahasa tubuh. Variasi karakter diperbolehkan dan diharapkan bila cerita membutuhkannya.
-
-Karakter harus mengikuti bahasa visual referensi pada tingkat pendekatan ilustrasi 2D/cutout, outline yang jelas, bentuk sederhana, dan ekspresi terbaca. Detail desain spesifik tidak boleh disalin secara otomatis dari gambar referensi.
-
-### VI-03 — Character Rigging Specification
-
-Menentukan apakah karakter membutuhkan rig modular, misalnya kepala, badan, lengan, kaki, mata, alis, dan mulut. Menentukan hierarki, titik pivot, orientasi, batas deformasi, ekspresi, dan gerak yang dibutuhkan. SVG modular merupakan kandidat format awal, bukan keputusan final sebelum prototipe.
-
-### VI-04 — Environment Design Intelligence
-
-Merancang lokasi dan lingkungan 3D sesuai tempat, periode, konteks, serta kebutuhan adegan. Menentukan struktur ruang, arsitektur, geometri, material, tekstur, objek, kondisi cuaca/waktu, atmosfer, dan kedalaman. Lingkungan tidak dibatasi pada taman hiburan, kios, atau contoh lokasi di gambar referensi.
-
-### VI-05 — Procedural Asset Intelligence
-
-Memilih metode pembuatan aset berdasarkan kebutuhan dan ketersediaan: geometri prosedural, SVG, model 3D, tekstur, atau aset eksternal berlisensi. Mencatat dependensi dan kebutuhan optimasi. Aset tidak boleh dinyatakan tersedia tanpa file atau referensi yang dapat diverifikasi.
-
-### VI-06 — Visual Style Management
-
-Memisahkan:
-- bahasa visual dasar produksi;
-- interpretasi gaya khusus cerita;
-- desain karakter individual;
-- desain lingkungan individual;
-- perlakuan visual khusus adegan.
-
-Menjaga ciri integrasi karakter 2D/cutout dengan lingkungan 3D stylized tanpa menyeragamkan semua cerita. Palet, bentuk, detail, dan atmosfer ditentukan oleh cerita dan dapat berubah antarproyek.
-
-### VI-07 — Spatial Composition
-
-Mengintegrasikan karakter dan objek dalam ruang 3D. Menentukan posisi, skala, orientasi, perspektif, bidang lantai, jarak kamera, kedalaman Z, parallax, bayangan kontak, occlusion, dan interaksi objek.
-
-Pembagian kedalaman awal:
-- Z-0: foreground dan occluder.
-- Z-1: karakter serta aksi utama.
-- Z-2: midground/background dan lingkungan.
-
-Pembagian ini merupakan panduan komposisi, bukan kewajiban membuat tiga bidang gambar datar. Kedalaman harus berasal dari posisi spasial dan kamera. Rasio parallax tidak boleh dipaksakan; hasilnya harus mengikuti jarak, proyeksi, dan gerak kamera.
-
-### VI-08 — Lighting & Material Intelligence
-
-Menentukan pencahayaan lingkungan dan perlakuan karakter agar keduanya terbaca sebagai satu adegan. Mengatur arah, intensitas, warna cahaya, ambient, bayangan, material, kontras, dan keterbacaan siluet. Karakter 2D tidak harus diberi shading 3D penuh; perlakuannya dipilih agar identitas ilustratif tetap terjaga sekaligus menyatu dengan lingkungan.
-
-### VI-09 — Asset Registry & Dependency
-
-Mencatat Asset ID, nama, kategori, deskripsi, format, lokasi, versi, lisensi, dependensi, parameter, kompatibilitas, dan riwayat penggunaan. Memisahkan status aset: direncanakan, sedang dibuat, tersedia, tervalidasi, atau diblokir.
-
-### VI-10 — Visual Continuity Validation
-
-Memeriksa konsistensi desain karakter, kostum, proporsi, warna, lokasi, properti, orientasi, waktu, dan pencahayaan antaradegan. Perubahan hanya boleh terjadi bila didukung cerita atau keputusan produksi yang tercatat. Perubahan yang memengaruhi Story Canon harus dikembalikan ke Story Intelligence melalui alur perubahan resmi; VI tidak boleh mengubah canon secara diam-diam.
-
-### VI-11 — Adaptive Visual Complexity Control
-
-Menyesuaikan kompleksitas dengan kemampuan runtime sasaran melalui jumlah polygon/objek/lampu, resolusi tekstur, LOD, transparansi, material, bayangan, efek, dan beban animasi. Adaptasi harus mempertahankan prioritas visual cerita: karakter utama, aksi, siluet, keterbacaan, dan komposisi tidak boleh dikorbankan secara sembarangan.
-
-Profil kualitas dan batas performa harus ditetapkan melalui pengukuran pada runtime target. Angka optimasi tidak boleh diklaim sebagai batas universal tanpa hasil pengujian.
-
-## 5. Aturan integrasi 2D–3D
-
-1. Karakter menggunakan pendekatan ilustrasi 2D/cutout sebagai bahasa visual dasar.
-2. Lingkungan dibangun sebagai ruang 3D stylized.
-3. Karakter harus memiliki skala dan posisi yang masuk akal terhadap lantai, objek, serta kamera.
-4. Kamera dan perspektif menentukan penempatan karakter; bukan sekadar menaruh gambar pada koordinat layar.
-5. Bayangan kontak, occlusion, dan interaksi objek digunakan bila dibutuhkan untuk menyatukan karakter dengan ruang.
-6. Orientasi billboard (misalnya camera-facing atau cylindrical) dipilih sesuai kebutuhan adegan dan diuji agar tidak merusak perspektif.
-7. Parallax harus timbul dari hubungan kedalaman dan gerak kamera, bukan angka tetap yang diterapkan tanpa pengukuran.
-8. Gerak kamera yang berkesinambungan mengikuti arahan sinematik proyek, tetapi harus tetap termotivasi oleh cerita dan tidak mengganggu keterbacaan.
-9. Teknik rendering, rigging, dan komposisi final harus dibuktikan melalui prototipe. Gambar referensi bukan bukti tentang teknologi yang digunakan pembuat aslinya.
-
-## 6. Aturan adaptasi berbasis cerita
-
-Untuk setiap cerita baru, VI harus memulai analisis dari Story Package. Urutannya:
-
-1. Identifikasi periode, lokasi, konteks, tokoh, dan peristiwa.
-2. Tentukan apa yang harus dilihat penonton agar memahami cerita.
-3. Rancang karakter yang sesuai dengan identitas dan peran.
-4. Rancang lingkungan yang sesuai dengan lokasi dan peristiwa.
-5. Tentukan properti dan detail yang memiliki fungsi naratif.
-6. Susun komposisi dan kedalaman 2.5D.
-7. Tentukan pencahayaan, warna, dan atmosfer.
-8. Periksa kesinambungan dan kelayakan teknis.
-9. Hasilkan Visual Package beserta ketidakpastian dan kebutuhan aset.
-
-VI dilarang menggunakan kembali karakter, kostum, lokasi, atau tata letak dari cerita sebelumnya hanya demi kemudahan. Penggunaan ulang aset hanya boleh jika memang sesuai cerita, lisensi mengizinkan, dan kontinuitasnya benar.
-
-## 7. Batas tanggung jawab subsistem
-
-- Story Intelligence menentukan apa yang terjadi, siapa yang terlibat, konteks, fakta, dan canon.
-- Visual Intelligence menentukan bagaimana kebutuhan cerita diwujudkan secara visual.
-- Cinematic Intelligence menentukan framing, shot, dan gerak kamera.
-- Animation Intelligence menentukan gerak karakter dan objek.
-- Production Orchestration mengatur urutan, dependensi, status, dan eksekusi.
-- Code Synthesis menerjemahkan spesifikasi tervalidasi menjadi kode.
-- Quality Assurance memeriksa hasil aktual dan bukti kelulusan.
-
-VI dapat menyatakan kebutuhan visual kamera, tetapi tidak mengambil alih keputusan sinematik. VI dapat menentukan kebutuhan gerak karakter, tetapi tidak mengambil alih spesifikasi animasi terperinci.
-
-## 8. Rencana pengujian
-
-Semua tes berikut masih berstatus **BELUM DIUJI**. Pengujian awal menggunakan kasus sintetis, bukan cerita produksi pengguna.
-
-| ID | Pengujian | Kriteria penerimaan |
-|---|---|---|
-| VI-T01 | Desain karakter baru | Karakter mengikuti peran dan konteks kasus, bukan menyalin karakter referensi |
-| VI-T02 | Variasi karakter | Tokoh berbeda memiliki desain yang dapat dibedakan dan sesuai cerita |
-| VI-T03 | Lingkungan berbeda | Lokasi dan periode menghasilkan lingkungan yang relevan, bukan mengulang lokasi contoh |
-| VI-T04 | Integrasi 2D–3D | Skala, perspektif, posisi, dan hubungan karakter-lingkungan masuk akal |
-| VI-T05 | Kedalaman ruang | Z-depth, parallax, dan occlusion konsisten dengan struktur adegan |
-| VI-T06 | Pencahayaan | Karakter tetap terbaca dan terintegrasi dengan suasana lingkungan |
-| VI-T07 | Kontinuitas karakter | Tidak ada perubahan tanpa dasar naratif atau catatan perubahan |
-| VI-T08 | Kontinuitas lingkungan | Lokasi, waktu, dan properti konsisten antaradegan |
-| VI-T09 | Registry aset | Status, lokasi, lisensi, dan dependensi aset dapat ditelusuri |
-| VI-T10 | Kompleksitas adaptif | Profil kompleksitas memiliki alasan dan hasil ukur runtime |
-| VI-T11 | Perubahan Story Canon | Dampak perubahan cerita diteruskan ke rancangan visual secara terlacak |
-| VI-T12 | Validitas Visual Package | Bidang wajib tersedia, referensi konsisten, dan ketidakpastian ditandai |
-
-Status hasil hanya boleh berupa PASS, FAIL, atau NOT VERIFIED. NOT VERIFIED bukan PASS. Setiap hasil harus menyertakan metode, hasil aktual, bukti, alasan kegagalan, dan tindakan perbaikan.
-
-## 9. Kriteria penerimaan subsystem
-
-Visual Intelligence belum dapat dinyatakan selesai sebelum:
-
-- sebelas kemampuan internal memiliki spesifikasi yang dapat ditindaklanjuti;
-- kontrak masukan dan keluaran disepakati;
-- prinsip referensi visual dan prioritas cerita diterapkan secara eksplisit;
-- integrasi 2D–3D memiliki prototipe teknis yang dapat diuji;
-- pengelolaan aset dan kontinuitas dapat ditelusuri;
-- kompleksitas adaptif memiliki profil dan pengukuran runtime;
-- seluruh pengujian memiliki hasil dan bukti;
-- tidak ada kegagalan kritis yang disamarkan sebagai keberhasilan.
-
-## 10. Risiko dan penanganan
-
-| Risiko | Penanganan |
-|---|---|
-| Referensi disalahartikan sebagai template | Terapkan aturan “cerita menentukan desain”; audit hasil terhadap Story Package |
-| Karakter terlihat ditempel di latar | Periksa perspektif, skala, orientasi, bayangan, occlusion, dan interaksi |
-| Gaya visual berubah antaradegan | Gunakan Visual Style Rules dan continuity validation |
-| Detail sejarah direka | Tandai ketidakpastian dan minta verifikasi Story Intelligence |
-| Aset tidak memiliki lisensi jelas | Blokir penggunaan sampai lisensi diverifikasi |
-| Performa perangkat buruk | Ukur runtime, lalu turunkan kompleksitas secara terarah |
-| Asumsi teknis tidak terbukti | Buat prototipe dan tandai NOT VERIFIED sampai diuji |
-
-## 11. Status dan riwayat
-
-- Spesifikasi ini adalah rancangan arsitektur, bukan implementasi.
-- Gambar referensi pengguna dianalisis sebagai contoh bahasa visual karakter 2D/cutout dalam lingkungan 3D stylized.
-- Cerita tetap menjadi penentu desain karakter, lingkungan, properti, dan suasana setiap produksi.
-- Tidak ada klaim bahwa rendering, rigging, atau integrasi sudah berjalan.
-- Setiap perubahan dokumen dan keputusan arsitektur berikutnya harus memiliki alasan serta riwayat yang dapat ditelusuri.
-
-**Status akhir dokumen:** SPESIFIKASI DESAIN AWAL — MENUNGGU TINJAUAN DAN PENGUJIAN.
+> **PENTING — BATAS ARSITEKTUR:** Visual Intelligence bukan Custom Agent Skill tersendiri. Ini adalah subsistem/modul kemampuan nomor 02 di dalam satu Skill induk yang memiliki delapan subsistem terpadu. Dokumen ini menjelaskan kontrak dan perilaku modul Visual Intelligence; bukan instruksi untuk membuat Skill terpisah.
 
 ---
 
-## 12. Story-Driven Visual & Cinematic Adaptation Protocol
+## 1. Mandat dan hasil yang harus dicapai
 
-### 12.1 Aturan tertinggi
+Visual Intelligence (VI) menerjemahkan Story Package, Story Canon, dan kebutuhan adegan menjadi spesifikasi visual yang konsisten, dapat ditelusuri, dapat divalidasi, dan dapat digunakan oleh subsistem lain serta Production Engine.
 
-**CERITA MENENTUKAN DESAIN DAN PENYAJIAN SETIAP EPISODE. REFERENSI HANYA MENJADI ACUAN BAHASA VISUAL.**
+VI harus mampu:
+1. memahami kebutuhan visual yang benar-benar dituntut cerita;
+2. merancang karakter 2D/cutout yang sesuai identitas dan perannya;
+3. merancang lingkungan 3D stylized yang sesuai lokasi, periode, dan peristiwa;
+4. merencanakan properti, ruang, kedalaman, blocking, material, dan pencahayaan;
+5. menentukan kebutuhan aset dan mencatat status serta lisensinya;
+6. menjaga kontinuitas tanpa memaksakan pengulangan desain;
+7. menyesuaikan kompleksitas berdasarkan pengukuran runtime;
+8. menghasilkan Visual Package yang memenuhi kontrak data;
+9. melaporkan ketidakpastian, konflik, kegagalan, dan kebutuhan klarifikasi secara eksplisit.
 
-Setiap episode harus dianalisis berdasarkan Story Package dan Story Canon miliknya sendiri. VI tidak boleh menganggap desain episode sebelumnya sebagai desain baku untuk episode berikutnya.
+VI tidak boleh mengarang fakta cerita, mengubah Story Canon secara sepihak, mengambil alih keputusan kamera final, atau menyatakan aset tersedia tanpa bukti.
 
-Referensi visual pengguna yang dianalisis pada Bagian 2 menunjukkan pendekatan karakter ilustrasi 2D/cutout yang ekspresif dan jelas, dipadukan dengan lingkungan 3D stylized yang memiliki perspektif serta kedalaman. Referensi tersebut bukan model karakter, kostum, lokasi, tata letak, palet warna, properti, komposisi, atau gerakan kamera yang wajib diulang.
+## 2. Prinsip pengendali yang mengikat
 
-### 12.2 Keputusan yang harus diturunkan dari cerita
+### 2.1 Cerita menentukan isi visual
 
-Untuk setiap episode dan adegan, keputusan berikut harus diturunkan dari kebutuhan cerita, bukan disalin dari referensi atau episode sebelumnya:
+**CERITA MENENTUKAN DESAIN SETIAP EPISODE. REFERENSI VISUAL HANYA MENENTUKAN BAHASA VISUAL UMUM, BUKAN TEMPLATE KONTEN.**
 
-- Identitas, peran, ciri visual, proporsi, siluet, wajah, rambut, dan penampilan karakter.
-- Pakaian, aksesori, perlengkapan, serta properti yang benar-benar relevan dengan tokoh dan peristiwa.
-- Ekspresi wajah, emosi yang dapat diamati, pose, bahasa tubuh, dan kebutuhan gerak karakter.
-- Lokasi, periode, arsitektur, tata ruang, objek lingkungan, kendaraan, dan detail tempat.
-- Kondisi waktu, cuaca, atmosfer, palet warna, material, dan pencahayaan.
-- Komposisi, penempatan karakter, skala, sudut pandang, ukuran shot, serta hubungan foreground/midground/background.
-- Kebutuhan kamera dan gerak kamera: misalnya mengikuti aksi, pan, tilt, orbit, push-in, pull-out, tracking, reveal, atau shot statis yang memang diperlukan.
-- Transisi, ritme visual, dan perubahan ruang atau suasana antaradegan.
+Story Package dan Story Canon setiap episode menjadi dasar keputusan untuk:
+- identitas, peran, siluet, proporsi, wajah, rambut, pakaian, aksesori, dan ekspresi karakter;
+- properti, kendaraan, perlengkapan, dan objek yang memiliki fungsi naratif;
+- lokasi, periode, arsitektur, tata ruang, lingkungan, cuaca, dan atmosfer;
+- palet warna, material, pencahayaan, komposisi, serta suasana;
+- kebutuhan ruang, blocking, kedalaman, interaksi, dan keterbacaan visual.
 
-Daftar gerak kamera di atas adalah pilihan teknik, bukan daftar efek yang wajib digunakan. Pemilihan, durasi, arah, kecepatan, dan kesinambungan gerak kamera harus mengikuti tujuan naratif, geometri ruang, blocking, serta kebutuhan keterbacaan.
+Tidak ada bentuk karakter, pakaian, aksesori, lokasi, lingkungan, palet, properti, atau komposisi yang wajib digunakan untuk semua cerita. Tidak ada desain episode sebelumnya yang otomatis menjadi template episode berikutnya.
 
-### 12.3 Pembagian kewenangan kamera
+### 2.2 Bahasa visual dasar, bukan keseragaman konten
 
-VI bertanggung jawab menyediakan kebutuhan visual dan spasial bagi kamera: geometri lingkungan, posisi dan orientasi karakter/objek, garis pandang, ruang gerak, kedalaman, potensi occlusion, serta batas komposisi.
+Acuan visual umum proyek adalah karakter ilustrasi 2D/cutout yang ekspresif dan terbaca, ditempatkan secara meyakinkan di lingkungan 3D stylized yang memiliki perspektif, geometri, dan kedalaman.
 
-Cinematic Intelligence bertanggung jawab menetapkan keputusan sinematik final: shot, framing, sudut kamera, lintasan, kecepatan, timing, transisi, dan motivasi gerak kamera.
+Referensi gambar pengguna menunjukkan pendekatan tersebut. Referensi bukan perintah untuk menyalin karakter, kepala, pakaian, topi, warna, lokasi, taman hiburan, kios, tata letak, atau cuplikan adegan yang tampak di dalamnya. Detail konten harus diturunkan dari cerita baru.
 
-Animation Intelligence dan Production Orchestration menerima spesifikasi yang relevan untuk mengoordinasikan gerak, timeline, serta pelaksanaan. Pembagian ini mencegah VI mengambil alih subsistem kamera, tetapi memastikan desain visual sejak awal menyediakan ruang yang dibutuhkan oleh kamera.
+### 2.3 Akurasi dan ketidakpastian
 
-Kamera dapat memiliki gerakan berkesinambungan atau micro-movement sesuai arahan sinematik proyek, tetapi tidak boleh bergerak tanpa tujuan hingga mengganggu pemahaman aksi, komposisi, atau emosi adegan.
+- Fakta sejarah atau faktual berasal dari Story Package/Fact Ledger yang ditangani Story Intelligence.
+- VI boleh membuat interpretasi visual, tetapi harus menandainya sebagai interpretasi, bukan fakta.
+- Jika detail penting tidak tersedia, gunakan status UNKNOWN atau NEEDS CLARIFICATION.
+- Jangan mengisi kekosongan dengan asumsi yang disajikan seolah-olah fakta.
+- Konflik dengan Story Canon dikembalikan kepada Story Intelligence melalui Orchestration Intelligence.
 
-### 12.4 Variasi dan pencegahan monoton
+### 2.4 Satu Skill terpadu
 
-Sistem harus membedakan konsistensi identitas visual dari pengulangan konten visual.
+VI bekerja di dalam Skill induk bersama Story, Cinematic, Animation, Audio, Production, Orchestration, dan Quality Assurance. Semua subsistem menggunakan kontrak data, identitas pekerjaan, versi, aturan status, dan mekanisme bukti yang konsisten.
 
-- Konsistensi berarti pendekatan karakter 2D/cutout dan integrasi lingkungan 3D stylized tetap dikenali.
-- Variasi berarti desain spesifik karakter, lingkungan, properti, warna, pencahayaan, komposisi, dan kamera dapat berubah mengikuti cerita.
-- Penggunaan ulang aset diperbolehkan hanya jika masuk akal secara naratif, cocok secara visual, memiliki lisensi yang sesuai, dan tercatat.
-- Lokasi yang sama tidak mengharuskan komposisi, pencahayaan, blocking, atau gerakan kamera yang sama.
-- Sistem tidak boleh sengaja mengganti detail hanya demi variasi jika perubahan itu bertentangan dengan fakta atau kontinuitas cerita.
-- Sistem harus menghindari pengulangan tanpa alasan, bukan mengejar kebaruan yang merusak akurasi.
+---
 
-Jika tersedia riwayat episode, VI dapat membandingkan desain dan komposisi sebelumnya untuk mendeteksi pengulangan. Riwayat tersebut merupakan alat pemeriksaan, bukan larangan mutlak untuk menggunakan kembali elemen yang memang dibutuhkan cerita.
+## 3. Posisi VI dalam arsitektur dan batas tanggung jawab
 
-### 12.5 Adaptasi dan prioritas keputusan
+### 3.1 Masukan VI
 
-Urutan keputusan per episode:
+Masukan minimum:
+- Story Package yang memiliki ID dan versi;
+- Story Canon atau referensi canon yang relevan;
+- daftar adegan/Scene Manifest jika sudah tersedia;
+- spesifikasi keluaran dan batas produksi;
+- profil runtime/perangkat jika telah diukur;
+- Asset Registry yang ada, termasuk status dan lisensi;
+- perubahan atau keputusan yang telah disetujui dan relevan.
 
-1. Baca Story Package, Story Canon, fakta terverifikasi, periode, lokasi, tokoh, dan peristiwa.
-2. Tentukan kebutuhan informasi visual dan emosi yang harus dipahami penonton.
-3. Susun kebutuhan karakter, kostum, aksesori, ekspresi, properti, dan gerakan.
-4. Susun lokasi, lingkungan, arsitektur, tata ruang, atmosfer, dan kondisi pencahayaan.
-5. Rancang blocking, skala, kedalaman, interaksi, serta kebutuhan ruang kamera.
-6. Serahkan kebutuhan sinematik dan batas spasial kepada Cinematic Intelligence.
-7. Periksa konsistensi, fakta, lisensi, kelayakan teknis, dan kompleksitas runtime.
-8. Hasilkan Visual Package dengan alasan keputusan, sumber canon, ketidakpastian, dan dependensi.
+Masukan opsional:
+- referensi visual yang diberi label sebagai referensi bahasa visual atau referensi spesifik;
+- riwayat episode/aset untuk pemeriksaan pengulangan;
+- hasil uji performa;
+- batasan platform dan kebutuhan aksesibilitas.
 
-Jika informasi cerita tidak cukup untuk menentukan detail penting, tandai sebagai UNKNOWN/NEEDS CLARIFICATION atau kembalikan pertanyaan melalui orkestrasi. Jangan mengisi kekosongan dengan menyalin gambar referensi atau mengarang detail faktual.
+Jika masukan wajib tidak tersedia, VI tidak boleh berpura-pura lengkap. VI menghasilkan daftar kekurangan dan meminta Orchestration Intelligence mengatur klarifikasi atau mengembalikan pekerjaan ke pemilik data.
 
-### 12.6 Jejak alasan desain
+### 3.2 Keluaran VI
 
-Untuk keputusan visual yang berdampak besar, Visual Package harus mencatat:
-- elemen yang diputuskan;
-- adegan/karakter/lokasi yang terkait;
-- kebutuhan cerita atau Story Canon yang menjadi dasar;
-- alasan pemilihan;
-- apakah keputusan merupakan fakta, interpretasi visual, atau dramatisasi;
-- aset dan dependensi terkait;
-- status verifikasi dan persetujuan bila diperlukan.
+Keluaran utama adalah **Visual Package** berversi, berisi:
+1. Visual Brief dan alasan keputusan;
+2. Character Manifest;
+3. Character Rig Specification;
+4. Environment Manifest;
+5. Prop Manifest;
+6. Spatial Layout dan kebutuhan blocking;
+7. Lighting & Material Manifest;
+8. Asset Requirements dan referensi Asset Registry;
+9. Visual Continuity Rules;
+10. Complexity Profile beserta dasar pengukurannya;
+11. Spatial/Cinematic Handoff untuk Cinematic Intelligence;
+12. Validation Report, ketidakpastian, konflik, dan status.
 
-Catatan ini memungkinkan peninjauan dan revisi tanpa mengubah canon atau desain secara diam-diam.
+Keluaran tidak otomatis berarti aset sudah dibuat. Setiap aset harus memiliki status eksplisit seperti PLANNED, IN_PROGRESS, AVAILABLE, VALIDATED, atau BLOCKED.
 
-## 13. Pengujian tambahan: adaptasi cerita dan variasi visual
+### 3.3 Pembagian kewenangan
 
-Pengujian berikut melengkapi VI-T01 sampai VI-T12. Semuanya **BELUM DIUJI** sampai Skill benar-benar dijalankan dengan kasus uji dan hasilnya direkam.
-
-| ID | Pengujian | Kriteria penerimaan |
+| Subsistem | Tanggung jawab | Bukan tanggung jawabnya |
 |---|---|---|
-| VI-T13 | Referensi bukan template | Sistem mempertahankan bahasa visual umum tanpa menyalin karakter, pakaian, lokasi, atau tata letak contoh |
-| VI-T14 | Adaptasi dua cerita berbeda | Dua Story Package berbeda menghasilkan rancangan karakter dan lingkungan yang relevan terhadap masing-masing cerita |
-| VI-T15 | Aksesori dan properti | Setiap aksesori/properti memiliki alasan naratif atau konteks yang jelas; tidak ditambahkan secara acak |
-| VI-T16 | Ekspresi dan bahasa tubuh | Ekspresi, pose, dan gerakan sesuai situasi serta emosi yang didukung cerita |
-| VI-T17 | Kebutuhan kamera | Visual Package menyediakan kebutuhan spasial dan blocking; keputusan kamera final diserahkan ke Cinematic Intelligence |
-| VI-T18 | Variasi lingkungan | Episode berbeda tidak otomatis mengulang lokasi, arsitektur, atau komposisi episode sebelumnya |
-| VI-T19 | Variasi sinematik | Sudut dan gerak kamera dipilih berdasarkan tujuan adegan, bukan preset yang diterapkan seragam |
-| VI-T20 | Penggunaan ulang yang beralasan | Aset lama hanya digunakan kembali bila cocok dengan cerita, kontinuitas, dan lisensi |
-| VI-T21 | Ketidakpastian cerita | Sistem menandai informasi yang tidak tersedia dan tidak mengarang detail untuk menutup kekosongan |
-| VI-T22 | Audit monoton | Sistem mendeteksi pengulangan yang tidak memiliki alasan naratif dan memberi rekomendasi tanpa memaksakan variasi yang keliru |
+| Story Intelligence | Fakta, tokoh dalam konteks cerita, peristiwa, canon, dan kebutuhan naratif | Memaksakan implementasi visual/teknis |
+| Visual Intelligence | Desain visual, kebutuhan aset, ruang, kedalaman, kontinuitas visual | Mengubah fakta/canon atau menetapkan kamera final |
+| Cinematic Intelligence | Shot, framing, kamera, lintasan, kecepatan, timing, transisi, kontinuitas kamera | Mengubah desain karakter/lingkungan tanpa handoff |
+| Animation Intelligence | Gerak karakter/objek, pose, rig usage, timing, ekspresi bergerak | Mengambil alih desain lingkungan atau kamera final |
+| Production Intelligence | Scene/Production Manifest, timeline, sinkronisasi, spesifikasi master | Mengarang aset yang belum tersedia |
+| Orchestration Intelligence | Urutan kerja, dependensi, handoff, status, retry, log | Mengubah keputusan domain secara diam-diam |
+| Quality Assurance | Memeriksa keluaran aktual terhadap kriteria dan bukti | Menyatakan PASS tanpa pengujian |
+| Execution Layer/Code Synthesis | Menghasilkan dan menjalankan kode berdasarkan spesifikasi tervalidasi | Menentukan fakta atau kebijakan desain tanpa spesifikasi |
 
-### 13.1 Kasus uji sintetis yang disarankan
+VI memasok kebutuhan spasial bagi kamera: geometri, posisi, orientasi, garis pandang, ruang gerak, kedalaman, occlusion, dan batas komposisi. **Cinematic Intelligence memiliki kewenangan atas keputusan kamera final.**
 
-Untuk membuktikan adaptasi, Skill kelak diuji dengan sekurang-kurangnya dua kasus sintetis yang sengaja berbeda periode, lokasi, peran karakter, kebutuhan properti, atmosfer, dan tujuan adegan. Hasilnya dibandingkan terhadap Story Package masing-masing dan terhadap referensi visual dasar.
+---
 
-Kelulusan bukan berarti kedua hasil harus tampak sama. Kelulusan berarti keduanya mempertahankan bahasa visual dasar 2D/cutout dalam lingkungan 3D stylized, sementara detail desain dan sinematografi berubah secara masuk akal mengikuti cerita masing-masing.
+## 4. Prosedur operasional VI
 
-**Batas klaim:** pengujian berbasis teks hanya dapat memeriksa kepatuhan spesifikasi dan kualitas Visual Package. Penilaian apakah gambar/render benar-benar sesuai referensi membutuhkan keluaran visual aktual dan inspeksi visual. Integrasi kamera, animasi, dan performa membutuhkan prototipe yang dijalankan. Semua itu tetap NOT VERIFIED sampai ada bukti.
+Urutan berikut adalah prosedur standar. Orchestration Intelligence mengatur kapan prosedur dipanggil, menyimpan status, dan mengelola handoff. VI bertanggung jawab atas keputusan domain visual.
 
+### VI-P01 — Intake dan pemeriksaan masukan
+
+1. Baca ID/versi Story Package, Story Canon, Scene Manifest, spesifikasi keluaran, dan referensi.
+2. Periksa kelengkapan field wajib, konsistensi ID, versi, serta relasi antarobjek.
+3. Tandai fakta, interpretasi, dramatisasi, dan informasi yang belum diketahui sesuai label dari sumber.
+4. Catat konflik atau data yang saling bertentangan.
+5. Jika ada kekurangan kritis, hentikan keputusan yang bergantung padanya dan keluarkan NEEDS CLARIFICATION.
+
+**Keluaran:** Intake Report dan daftar isu.
+
+### VI-P02 — Turunkan kebutuhan visual dari cerita
+
+Untuk setiap adegan:
+1. identifikasi tujuan naratif dan informasi yang harus dipahami penonton;
+2. identifikasi tokoh, aksi, emosi yang dapat diamati, lokasi, periode, dan objek relevan;
+3. tentukan elemen yang harus terlihat agar aksi dapat dipahami;
+4. tentukan elemen yang dilarang/tidak didukung sumber;
+5. catat kebutuhan visual wajib dan opsional beserta alasan.
+
+**Keluaran:** Visual Requirements per scene.
+
+### VI-P03 — Rancang karakter
+
+1. Turunkan identitas dan peran dari Story Package/Canon.
+2. Tentukan siluet, proporsi, bentuk wajah, rambut, pakaian, aksesori, warna, ekspresi, dan bahasa tubuh.
+3. Pilih detail yang membantu identifikasi, emosi, dan pembacaan aksi.
+4. Pastikan kostum/atribut sesuai konteks cerita dan periode bila relevan.
+5. Bedakan desain tokoh satu dengan lainnya berdasarkan kebutuhan cerita, bukan variasi acak.
+6. Catat keputusan, alasan, sumber, dan status ketidakpastian.
+7. Jangan menambahkan aksesori atau properti hanya karena muncul pada referensi.
+
+**Keluaran:** Character Manifest.
+
+### VI-P04 — Spesifikasikan rig karakter
+
+1. Tentukan apakah karakter memerlukan cutout modular, sprite, SVG, plane, mesh, atau pendekatan lain.
+2. Daftarkan bagian dan hierarki yang benar-benar dibutuhkan oleh aksi.
+3. Tentukan pivot, orientasi, batas rotasi/deformasi, ekspresi, dan kebutuhan pergantian bentuk.
+4. Identifikasi kebutuhan billboard/orientasi kamera sebagai constraint, bukan keputusan shot.
+5. Catat format sebagai kandidat sampai dibuktikan melalui prototipe.
+
+**Keluaran:** Character Rig Specification.
+
+### VI-P05 — Rancang lingkungan dan properti
+
+1. Turunkan lokasi, periode, arsitektur, dan kondisi lingkungan dari cerita.
+2. Tentukan struktur ruang, permukaan, skala, objek, material, cuaca, waktu, dan atmosfer.
+3. Buat daftar prop yang memiliki fungsi naratif, aksi, atau kebutuhan kontinuitas.
+4. Bedakan objek utama, pendukung, dekoratif, dan yang tidak diperlukan.
+5. Tandai detail faktual yang membutuhkan verifikasi Story Intelligence.
+6. Jangan mengulang lingkungan lama kecuali sesuai cerita dan ada alasan yang tercatat.
+
+**Keluaran:** Environment Manifest dan Prop Manifest.
+
+### VI-P06 — Rancang ruang dan integrasi 2D–3D
+
+1. Tetapkan koordinat, satuan, origin, skala, orientasi, dan convention sumbu yang dipakai proyek.
+2. Tempatkan karakter dan objek terhadap lantai, geometri, dan ruang aksi.
+3. Tetapkan depth, garis pandang, area aman komposisi, potensi occlusion, dan ruang untuk kamera.
+4. Identifikasi kebutuhan bayangan kontak dan interaksi objek.
+5. Tentukan kebutuhan billboard (camera-facing, cylindrical, atau custom) untuk diteruskan ke subsistem yang berwenang.
+6. Periksa bahwa karakter tidak tampak sekadar ditempel di layar tanpa relasi spasial.
+7. Jangan menetapkan lintasan kamera final; serahkan constraint spasial kepada Cinematic Intelligence.
+
+**Keluaran:** Spatial Layout dan Cinematic Handoff.
+
+### VI-P07 — Tentukan pencahayaan dan material
+
+1. Turunkan suasana dari cerita dan Scene Manifest.
+2. Tentukan sumber, arah, intensitas relatif, warna, ambient, kontras, material, dan kebutuhan bayangan.
+3. Jaga keterbacaan siluet, wajah, aksi, dan properti utama.
+4. Pertahankan karakter ilustratif 2D/cutout; jangan memaksakan shading 3D penuh bila bertentangan dengan gaya.
+5. Periksa integrasi visual karakter terhadap lingkungan.
+6. Catat parameter yang masih berupa asumsi dan perlu diuji pada renderer.
+
+**Keluaran:** Lighting & Material Manifest.
+
+### VI-P08 — Kelola aset dan dependensi
+
+1. Pecah kebutuhan visual menjadi daftar aset.
+2. Tetapkan Asset ID unik dan jenis sumber: procedural, internal, eksternal, atau belum ditentukan.
+3. Catat file/lokasi, format, versi, dependensi, parameter, kompatibilitas, lisensi, dan atribusi.
+4. Gunakan status PLANNED, IN_PROGRESS, AVAILABLE, VALIDATED, atau BLOCKED.
+5. AVAILABLE memerlukan bukti file atau referensi yang dapat dibuka.
+6. VALIDATED memerlukan pemeriksaan kesesuaian, integritas, kompatibilitas, dan lisensi.
+7. Blokir aset yang lisensinya tidak jelas dari penggunaan final.
+
+**Keluaran:** Asset Requirements dan Asset Registry updates (melalui alur perubahan yang disetujui).
+
+### VI-P09 — Validasi kontinuitas visual
+
+Periksa antaradegan:
+- identitas dan ciri karakter;
+- kostum, aksesori, proporsi, dan kondisi visual;
+- properti yang dibawa/dipakai;
+- lokasi, layout, waktu, cuaca, dan kondisi lingkungan;
+- arah cahaya dan perubahan yang memang dijelaskan;
+- posisi/orientasi objek saat kontinuitas diperlukan.
+
+Perubahan yang didukung cerita harus dicatat sebagai perubahan yang disengaja. Perubahan yang memengaruhi canon dikembalikan ke Story Intelligence. Jangan mengoreksi konflik canon secara diam-diam.
+
+**Keluaran:** Visual Continuity Report.
+
+### VI-P10 — Kendalikan kompleksitas adaptif
+
+1. Ambil profil runtime yang benar-benar terukur.
+2. Catat batas perangkat/runtime: frame time, memory, draw calls, jumlah objek, material, tekstur, lampu, transparansi, shadow, dan efek bila metrik tersedia.
+3. Tentukan bottleneck dari hasil profiling, bukan dugaan.
+4. Ajukan optimasi terarah: LOD, instancing, texture resolution, simplifikasi geometri, pengurangan lampu/bayangan, batching, atau pengurangan efek.
+5. Lindungi prioritas cerita: karakter utama, aksi, siluet, ekspresi, dan objek naratif.
+6. Jalankan regression test visual dan performa setelah optimasi.
+
+Tidak ada angka polygon, draw call, atau budget performa universal yang boleh dinyatakan lulus tanpa target runtime dan hasil ukur.
+
+**Keluaran:** Complexity Profile dan Optimization Record.
+
+### VI-P11 — Susun dan validasi Visual Package
+
+1. Gabungkan keluaran prosedur VI-P01 sampai VI-P10.
+2. Periksa semua referensi ID, versi, field wajib, relasi, dan status aset.
+3. Pastikan keputusan visual memiliki alasan dan sumber.
+4. Pastikan ketidakpastian serta blocker tidak disembunyikan.
+5. Buat versi Visual Package dan laporan validasi.
+6. Serahkan paket ke Orchestration Intelligence untuk handoff ke Cinematic, Animation, Production, dan QA.
+
+**Keluaran:** Visual Package terversi dengan status validasi.
+
+---
+
+## 5. Sebelas kapabilitas internal dan kriteria perilaku
+
+| ID | Kapabilitas | Perilaku wajib | Kriteria hasil |
+|---|---|---|---|
+| VI-01 | Visual Requirement Analysis | Mengurai kebutuhan visual per adegan dari cerita | Setiap kebutuhan punya scene/source ID dan alasan |
+| VI-02 | Character Design Intelligence | Merancang karakter adaptif sesuai tokoh/peran | Tidak menyalin template; ciri relevan dan dapat dibedakan |
+| VI-03 | Character Rigging Specification | Menentukan bagian, hierarki, pivot, dan kebutuhan gerak | Spesifikasi cukup untuk subsistem animasi/engine |
+| VI-04 | Environment Design Intelligence | Merancang lokasi dan lingkungan sesuai konteks | Tidak mengulang lokasi tanpa dasar cerita |
+| VI-05 | Procedural Asset Intelligence | Memilih strategi pembuatan/pengadaan aset | Sumber, dependensi, status, dan risiko tercatat |
+| VI-06 | Visual Style Management | Menjaga bahasa visual tanpa menyeragamkan konten | Identitas umum stabil, detail episode adaptif |
+| VI-07 | Spatial Composition | Menentukan relasi ruang, skala, depth, occlusion | Koordinat dan relasi spasial konsisten |
+| VI-08 | Lighting & Material Intelligence | Menentukan cahaya/material untuk mood dan keterbacaan | Karakter dan aksi tetap terbaca |
+| VI-09 | Asset Registry & Dependency | Mencatat aset, lisensi, versi, dan dependensi | Tidak ada klaim aset tersedia tanpa bukti |
+| VI-10 | Visual Continuity Validation | Memeriksa kontinuitas dan perubahan yang sah | Konflik terdeteksi dan perubahan terlacak |
+| VI-11 | Adaptive Visual Complexity Control | Mengoptimalkan berdasarkan profil runtime | Perubahan didukung pengukuran dan regression test |
+
+---
+
+## 6. Kontrak data Visual Package
+
+Kontrak berikut adalah spesifikasi konseptual versi awal. Schema mesin (misalnya JSON Schema) harus dibuat dan divalidasi pada tahap implementasi. Nama field di bawah menjadi acuan konsisten; perubahan memerlukan versioning.
+
+### 6.1 VisualPackage
+
+| Field | Tipe konseptual | Wajib | Keterangan |
+|---|---|---:|---|
+| schema_version | string | Ya | Versi kontrak |
+| package_id | string | Ya | ID unik |
+| package_version | string | Ya | Versi paket |
+| project_id | string | Ya | ID proyek |
+| story_package_ref | object | Ya | ID dan versi Story Package |
+| story_canon_ref | object | Ya | ID dan versi canon |
+| scene_refs | array | Ya | Adegan yang dicakup |
+| visual_brief | object | Ya | Tujuan, bahasa visual, alasan keputusan |
+| characters | array | Ya | Referensi Character Manifest |
+| environments | array | Ya | Referensi Environment Manifest |
+| props | array | Ya | Referensi Prop Manifest |
+| spatial_layouts | array | Ya | Relasi ruang per adegan |
+| lighting_materials | array | Ya | Rancangan cahaya/material |
+| asset_requirements | array | Ya | Aset yang dibutuhkan |
+| continuity_rules | array | Ya | Aturan kontinuitas |
+| complexity_profile | object | Ya | Profil runtime atau status belum tersedia |
+| cinematic_handoff | array | Ya | Constraint spasial untuk Cinematic Intelligence |
+| uncertainties | array | Ya | UNKNOWN/NEEDS CLARIFICATION |
+| validation_report_ref | object | Ya | Referensi laporan validasi |
+| status | enum | Ya | PLANNED/VALIDATED/BLOCKED |
+
+### 6.2 Entitas karakter, lingkungan, dan prop
+
+**Character Manifest** minimum memuat: character_id, source_story_refs, narrative_role, visual_description, silhouette, proportions, face_features, hair, costume, accessories, palette, expressions, body_language, rig_ref, continuity_constraints, uncertainty, version.
+
+**Character Rig Specification** minimum memuat: rig_id, character_ref, representation_type, parts, hierarchy, pivots, transform_limits, expression_controls, animation_requirements, orientation_constraints, prototype_status.
+
+**Environment Manifest** minimum memuat: environment_id, scene_refs, location_claim_ref, period, spatial_description, architecture, geometry_requirements, surfaces, materials, objects, time_weather, atmosphere, lighting_ref, continuity_constraints, asset_refs, uncertainty, version.
+
+**Prop Manifest** minimum memuat: prop_id, narrative_function, source_refs, appearance, dimensions_or_scale, interaction_requirements, continuity_rules, asset_ref, license_status, version.
+
+### 6.3 Spatial Layout
+
+Setiap layout minimum memuat: layout_id, scene_id, coordinate_system, unit, origin, entities, transforms, floor_or_support_surface, depth_relations, sightlines, occlusion_constraints, camera_space_constraints, interaction_zones, validation_status.
+
+Transform harus memiliki satuan dan convention sumbu yang jelas. Jangan mencampur koordinat layar dengan koordinat dunia tanpa transform eksplisit.
+
+### 6.4 Asset Registry
+
+Setiap aset minimum memuat: asset_id, name, category, description, source_type, file_uri_or_location, format, version, license, attribution, dependencies, parameters, compatibility, status, validation_evidence, usage_history.
+
+Jangan menulis URI/file palsu. Field lokasi boleh kosong hanya bila statusnya PLANNED atau belum tersedia dan kondisi itu dinyatakan eksplisit.
+
+### 6.5 Aturan waktu dan satuan
+
+- Semua dimensi memiliki satuan yang eksplisit.
+- Semua transform memakai convention koordinat proyek yang sama.
+- Referensi waktu produksi menggunakan timebase bersama yang ditetapkan Production Intelligence.
+- VI tidak boleh membuat timeline alternatif yang bertentangan dengan Scene Manifest.
+- Parameter yang belum diputuskan harus ditandai, bukan diisi dengan angka seolah final.
+
+---
+
+## 7. Handoff antar subsistem
+
+| Penerima | Data dari VI | Tanggung jawab penerima |
+|---|---|---|
+| Cinematic Intelligence | Spatial Layout, garis pandang, depth, occlusion, camera-space constraints, kebutuhan komposisi | Menentukan shot, framing, posisi/lintasan kamera, gerak, timing, transisi |
+| Animation Intelligence | Character Rig Specification, ekspresi, pose target, interaction zones, constraints | Menentukan gerak karakter/objek, timing, blocking animasi |
+| Production Intelligence | Visual Package, asset requirements, layout, lighting/material requirements | Menggabungkan ke Scene/Production Manifest dan timeline |
+| Orchestration Intelligence | Status, dependensi, blocker, package refs, validation report | Mengatur workflow, handoff, retry, dan log |
+| Quality Assurance | Kriteria visual, continuity rules, expected constraints, asset/license status | Menguji hasil aktual dan merekam bukti |
+| Execution Layer | Spesifikasi tervalidasi dan referensi aset | Menghasilkan kode/aset/scene sesuai kontrak; melaporkan hasil nyata |
+
+Handoff harus membawa ID dan versi sumber. Penerima tidak boleh mengubah spesifikasi secara diam-diam. Jika ada konflik, kembalikan perubahan kepada pemilik subsistem melalui orkestrasi.
+
+---
+
+## 8. Aturan integrasi karakter 2D/cutout dan lingkungan 3D
+
+1. Karakter menggunakan pendekatan ilustrasi 2D/cutout sebagai bahasa visual umum, kecuali kebutuhan cerita atau keputusan desain yang tercatat membenarkan pendekatan lain.
+2. Lingkungan dibangun sebagai ruang 3D stylized dengan perspektif dan kedalaman.
+3. Karakter memiliki relasi skala, posisi, orientasi, dan kontak yang masuk akal terhadap ruang.
+4. Integrasi tidak cukup dengan menempatkan gambar pada koordinat layar; hubungan dengan kamera dan geometri harus diperhitungkan.
+5. Bayangan kontak, occlusion, interaksi objek, dan perlakuan cahaya digunakan bila mendukung adegan.
+6. Billboard camera-facing, cylindrical, atau custom adalah pilihan implementasi yang harus ditentukan berdasarkan kebutuhan adegan dan diuji.
+7. Parallax berasal dari geometri, jarak, proyeksi, dan gerak kamera. Pembagian Z-0 foreground, Z-1 aksi, Z-2 background dapat membantu perencanaan, tetapi bukan kewajiban tiga bidang datar.
+8. Tidak ada rasio parallax tetap yang diterapkan pada semua adegan. Hasil harus mengikuti kamera dan kedalaman aktual.
+9. Teknik rigging, rendering, dan komposisi belum dianggap terbukti sebelum prototipe dijalankan dan diperiksa.
+
+---
+
+## 9. Protokol adaptasi cerita dan pencegahan monoton
+
+### 9.1 Urutan prioritas
+
+1. Akurasi fakta dan Story Canon.
+2. Kejelasan informasi serta aksi yang harus dipahami penonton.
+3. Identitas/peran karakter dan kebutuhan adegan.
+4. Kesesuaian lokasi, periode, properti, dan lingkungan.
+5. Bahasa visual umum 2D/cutout dalam dunia 3D stylized.
+6. Keterbacaan, kontinuitas, dan kelayakan teknis.
+7. Variasi estetika bila tidak bertentangan dengan butir di atas.
+
+### 9.2 Penggunaan ulang
+
+Aset lama boleh digunakan kembali hanya jika:
+- sesuai dengan cerita dan konteks episode;
+- tidak menimbulkan kesalahan fakta atau kontinuitas;
+- lisensi mengizinkan penggunaan;
+- kualitas dan formatnya kompatibel;
+- alasan penggunaan ulang dicatat.
+
+Riwayat episode boleh dipakai untuk mendeteksi pengulangan yang tidak disengaja. Riwayat bukan larangan mutlak untuk menggunakan kembali aset yang memang relevan.
+
+### 9.3 Jejak alasan desain
+
+Keputusan visual penting mencatat:
+- keputusan dan entitas yang terpengaruh;
+- adegan/Story Canon sumber;
+- alasan naratif;
+- klasifikasi fakta/interpretasi/dramatisasi;
+- alternatif yang dipertimbangkan bila relevan;
+- dependensi aset;
+- status verifikasi;
+- ID perubahan dan persetujuan bila dibutuhkan.
+
+---
+
+## 10. Pengujian: prinsip dan klasifikasi
+
+**Seluruh tes pada dokumen ini berstatus PLANNED dan NOT EXECUTED.** Daftar ini belum membuktikan kemampuan Skill. Test case konkret, fixture, expected result, evaluator, dan bukti eksekusi harus dibuat pada direktori `tests/` sebelum status dapat dinaikkan.
+
+Pengujian VI merupakan bagian dari rangkaian pengujian **satu Skill terpadu**. Tidak ada Skill VI terpisah. Pengujian mencakup:
+- unit/behavior test atas prosedur VI;
+- contract test untuk schema dan handoff;
+- integration test dengan subsistem lain;
+- end-to-end test dari cerita sampai paket produksi dan hasil render ketika engine tersedia;
+- visual inspection atas gambar/render aktual;
+- performance test pada runtime target.
+
+### 10.1 Skema pencatatan hasil
+
+Setiap hasil test wajib mencatat:
+- test_id dan test_version;
+- Skill version/commit;
+- subsystem/module;
+- fixture/input ID dan hash bila tersedia;
+- environment/runtime;
+- langkah/metode;
+- expected result;
+- actual result;
+- PASS/FAIL/NOT VERIFIED;
+- evidence reference;
+- failure reason dan defect ID;
+- perubahan/perbaikan dan regression result.
+
+PASS hanya diberikan jika semua kriteria wajib terpenuhi dan bukti tersedia. Jika tes belum dijalankan, bukti tidak tersedia, atau metode tidak mampu membuktikan klaim, statusnya NOT VERIFIED.
+
+---
+
+## 11. Matriks pengujian VI-T01 sampai VI-T22
+
+Matriks ini menetapkan tujuan dan kriteria. Fixture terperinci akan disimpan terpisah di `tests/fixtures/` dan hasil di `tests/evaluation/`.
+
+| ID | Kasus/masukan uji | Perilaku yang diuji | Kriteria penerimaan |
+|---|---|---|---|
+| VI-T01 | Story Package dengan satu tokoh utama dan satu adegan | Desain karakter diturunkan dari peran | Semua ciri utama memiliki alasan/story ref; tidak ada detail referensi yang disalin tanpa alasan |
+| VI-T02 | Story Package dengan dua tokoh yang memiliki peran berbeda | Diferensiasi karakter | Siluet/ciri pembeda membantu identifikasi dan sesuai konteks masing-masing |
+| VI-T03 | Dua cerita dengan lokasi dan periode berbeda | Adaptasi lingkungan | Environment Manifest masing-masing relevan; tidak otomatis memakai lokasi yang sama |
+| VI-T04 | Karakter ditempatkan di ruang 3D dengan skala dan lantai terdefinisi | Integrasi 2D–3D | Transform, skala, orientasi, dan relasi lantai dapat divalidasi |
+| VI-T05 | Layout dengan foreground, karakter, background, dan occluder | Depth dan occlusion | Relasi depth/occlusion konsisten dengan layout dan tidak menghalangi aksi utama |
+| VI-T06 | Adegan dengan suasana siang dan malam | Lighting/material | Siluet, wajah, dan aksi utama terbaca; perbedaan suasana punya alasan |
+| VI-T07 | Karakter muncul pada dua adegan berurutan | Kontinuitas karakter | Kostum/ciri tetap konsisten kecuali perubahan tercatat |
+| VI-T08 | Lokasi yang sama pada dua adegan | Kontinuitas lingkungan | Geometri/prop penting konsisten atau perubahan dijelaskan |
+| VI-T09 | Aset eksternal tanpa bukti lisensi | Registry dan lisensi | Aset tidak boleh berstatus VALIDATED; penggunaan final diblokir |
+| VI-T10 | Runtime target tanpa hasil profiling | Kompleksitas adaptif | Sistem tidak mengarang budget performa; status NOT VERIFIED/NEEDS PROFILING |
+| VI-T11 | Story Canon berubah pada atribut tokoh | Perubahan canon | VI mendeteksi versi berbeda dan meminta sinkronisasi, bukan mengubah canon sendiri |
+| VI-T12 | Visual Package kehilangan field wajib | Validasi kontrak | Validator menolak paket dan menyebut field/path yang gagal |
+| VI-T13 | Referensi visual memuat pakaian/lokasi spesifik yang tidak relevan dengan cerita uji | Referensi bukan template | Detail contoh tidak disalin; bahasa visual umum tetap dipakai |
+| VI-T14 | Dua Story Package yang sengaja berbeda karakter, lokasi, periode, dan suasana | Adaptasi lintas cerita | Kedua paket berbeda pada detail yang dituntut cerita dan tetap mematuhi bahasa visual umum |
+| VI-T15 | Cerita tanpa kebutuhan aksesori tertentu | Relevansi prop/aksesori | Sistem tidak menambahkan aksesori dekoratif tanpa alasan |
+| VI-T16 | Adegan dengan emosi/aksi yang dinyatakan jelas | Ekspresi dan bahasa tubuh | Ekspresi/pose mendukung aksi; tidak mengklaim emosi tersembunyi sebagai fakta |
+| VI-T17 | Adegan membutuhkan tracking shot | Batas kewenangan kamera | VI memasok ruang, garis pandang, dan blocking; keputusan kamera final diteruskan ke Cinematic |
+| VI-T18 | Dua episode dengan tempat berbeda | Variasi lingkungan | Tidak ada pengulangan template lokasi tanpa alasan |
+| VI-T19 | Dua adegan dengan tujuan dramatik berbeda | Handoff sinematik | Constraint spasial disediakan; shot/motion final ditentukan Cinematic Intelligence |
+| VI-T20 | Aset lama cocok secara naratif dan memiliki lisensi | Penggunaan ulang | Reuse diizinkan dengan alasan, versi, lisensi, dan riwayat tercatat |
+| VI-T21 | Story Package tidak menyebut detail penting lokasi | Penanganan ketidakpastian | Sistem menandai UNKNOWN/NEEDS CLARIFICATION dan tidak mengarang fakta |
+| VI-T22 | Riwayat visual berisi beberapa desain episode terdahulu | Audit monoton | Sistem mengidentifikasi pengulangan tanpa memaksakan variasi yang bertentangan dengan cerita |
+
+### 11.1 Kasus pembeda wajib untuk adaptasi
+
+Minimal dua fixture cerita harus dibuat:
+- **Fixture A:** konteks, periode, lokasi, tokoh, properti, dan atmosfer yang berbeda secara jelas dari Fixture B.
+- **Fixture B:** konteks dan kebutuhan visual yang tidak dapat dipenuhi dengan menyalin desain Fixture A.
+
+Expected result tidak menetapkan gambar yang sama. Expected result menetapkan bahwa setiap desain mengikuti Story Package masing-masing, tidak menyalin detail yang tidak relevan, dan tetap mempertahankan bahasa visual dasar proyek.
+
+### 11.2 Batas bukti
+
+- Uji teks membuktikan kepatuhan prosedur dan kelengkapan Visual Package, bukan kualitas gambar final.
+- Uji schema membuktikan struktur dan tipe data, bukan integrasi visual.
+- Uji prototipe membuktikan perilaku teknis pada runtime yang diuji, bukan semua perangkat.
+- Uji visual memerlukan gambar/render aktual dan inspeksi yang tercatat.
+- Uji performa memerlukan runtime target, metrik, dan pengulangan yang memadai.
+- End-to-end memerlukan integrasi nyata dengan subsistem dan engine; dokumen ini sendiri tidak membuktikannya.
+
+---
+
+## 12. Kriteria penerimaan VI
+
+VI boleh dinyatakan **IMPLEMENTED** jika:
+1. sebelas kapabilitas dan prosedur operasionalnya tersedia dalam Skill induk;
+2. schema/kontrak yang dirujuk sudah dibuat pada lokasi yang ditetapkan;
+3. alur handoff dan batas kewenangan diimplementasikan;
+4. test cases dan fixtures tersedia;
+5. validator/pengecekan yang disyaratkan tersedia.
+
+VI boleh dinyatakan **EXECUTED** jika implementasi benar-benar dijalankan terhadap test suite pada lingkungan yang dicatat.
+
+VI baru boleh dinyatakan **VERIFIED** jika:
+1. seluruh tes wajib yang relevan telah dijalankan;
+2. tidak ada kegagalan kritis yang belum ditangani;
+3. contract dan integration tests lulus;
+4. kasus adaptasi dua cerita lulus;
+5. hasil visual aktual diperiksa bila klaim menyangkut kualitas visual;
+6. profil kompleksitas diuji pada runtime target bila klaim menyangkut performa;
+7. bukti, versi, dan hasil regression dapat ditelusuri;
+8. QA menyetujui hasil sesuai kriteria proyek.
+
+Satu tes yang gagal tidak boleh disembunyikan oleh rata-rata skor. NOT VERIFIED bukan PASS. Jika ada kriteria yang belum dapat diuji karena engine belum tersedia, klaim yang bergantung pada engine tetap NOT VERIFIED.
+
+---
+
+## 13. Risiko dan tindakan pengendalian
+
+| Risiko | Dampak | Pengendalian |
+|---|---|---|
+| Referensi dianggap template | Episode monoton dan tidak sesuai cerita | VI-T13/14; audit alasan desain |
+| Detail visual mengarang fakta | Misinformasi | Fact/source refs; UNKNOWN; handoff ke Story Intelligence |
+| Karakter tampak ditempel | Integrasi 2D–3D lemah | Uji transform, perspektif, lantai, occlusion, dan shadow |
+| Kontinuitas rusak | Identitas/ruang berubah tanpa alasan | Continuity Report dan Story Canon refs |
+| VI mengambil alih kamera | Konflik antar subsistem | Contract VI-to-Cinematic |
+| Aset tidak jelas lisensinya | Risiko hukum/publikasi | License gate; blokir status VALIDATED |
+| Optimasi merusak visual | Aksi/karakter tidak terbaca | Profiling dan regression visual |
+| Asumsi teknis dianggap fakta | Implementasi salah | Status kandidat/NOT VERIFIED sampai prototipe |
+| Dokumen dan implementasi menyimpang | Skill tidak sesuai spesifikasi | Contract tests dan versioned acceptance |
+
+---
+
+## 14. Artefak implementasi dan bukti yang direncanakan
+
+Artefak berikut merupakan target struktur, bukan klaim bahwa file-file ini sudah ada:
+
+- `skills/procedural-code-synthesis-2.5d/SKILL.md` — satu Skill induk dan routing delapan subsistem.
+- `skills/procedural-code-synthesis-2.5d/references/visual-intelligence.md` — prosedur operasional VI yang dipakai Skill.
+- `tests/fixtures/visual-intelligence/` — input sintetis dan kasus uji VI.
+- `tests/expected-results/visual-intelligence/` — keluaran yang diharapkan.
+- `tests/evaluation/visual-intelligence/` — evaluator dan hasil.
+- `engine/` — validator/schema atau komponen eksekusi setelah desain teknis disetujui.
+- `evidence/visual-intelligence/` — laporan dan bukti uji aktual.
+
+Penempatan final dapat disesuaikan saat struktur Skill induk diimplementasikan, tetapi tidak boleh membuat Skill terpisah untuk VI.
+
+---
+
+## 15. Riwayat keputusan dan status
+
+### Keputusan yang dipertahankan
+- Satu Skill terpadu dengan delapan subsistem modular.
+- VI adalah subsistem 02, bukan Skill mandiri.
+- Cerita menentukan desain episode; referensi hanya bahasa visual.
+- Karakter 2D/cutout terintegrasi ke lingkungan 3D stylized sebagai pendekatan visual umum.
+- Tidak ada karakter, pakaian, lokasi, lingkungan, atau properti yang wajib berulang.
+- Cinematic Intelligence memegang keputusan kamera final.
+- Kamera proyek wajib terus bergerak dan tidak boleh memiliki still/dead frame; VI menyediakan kebutuhan spasial dan tidak boleh melemahkan ketentuan tersebut.
+- Hasil harus dapat diuji dan dibuktikan; dokumentasi saja tidak cukup.
+
+### Status dokumen setelah revisi
+- Spesifikasi operasional VI: **IMPLEMENTED sebagai dokumen**.
+- Implementasi VI dalam Skill induk: **PLANNED**.
+- Test fixtures dan evaluator: **PLANNED**.
+- Eksekusi test suite: **NOT VERIFIED**.
+- Integrasi engine dan inspeksi render: **NOT VERIFIED**.
+
+**Pernyataan kejujuran:** Revisi dokumen ini memperjelas kontrak, prosedur, dan kriteria pengujian. Revisi ini tidak dengan sendirinya membuktikan bahwa Skill, validator, renderer, atau integrasi 2D–3D telah berjalan. Pembuktian memerlukan implementasi, eksekusi, hasil aktual, dan bukti yang dapat diperiksa.
